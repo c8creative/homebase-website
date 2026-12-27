@@ -23,7 +23,7 @@ jobs:
       - name: Collect the site's files
         run: |
           mkdir site
-          cp -r index.html *.png *.svg img font site/
+          cp -r index.html updates *.png *.svg img font site/
           touch site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

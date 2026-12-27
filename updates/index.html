@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-th="stars">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What’s new in Homebase</title>
+<meta name="description" content="Every version of Homebase, newest first: what was added, what changed and what was fixed.">
+<meta name="author" content="c8creative">
+<link rel="canonical" href="https://homebasemoney.app/updates/">
+<meta name="theme-color" content="#0a0c25">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Homebase">
+<meta property="og:title" content="What’s new in Homebase">
+<meta property="og:description" content="Every version, newest first: what was added, what changed and what was fixed.">
+<meta property="og:url" content="https://homebasemoney.app/updates/">
+<meta property="og:image" content="https://homebasemoney.app/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon-tab.png" media="(prefers-color-scheme: light)"><link rel="icon" href="../icon-dark-tab.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="preload" href="../font/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Hanken Grotesk';font-weight:100 900;font-display:swap;src:url(../font/hanken-grotesk.woff2) format('woff2')}
+/* The same look as the home page, always in Starry night. Nothing moves here. */
+[data-th=stars]{--bg:#0a0c25;--panel:#1d2259;--panel2:#282e6c;--mute:#b9bfe8;--sky:#adb9ff;--line:rgba(173,185,255,.18);--onacc:#11153f;--veil:#090b26;--n1:#070921;--n2:#101033;--n3:#211844;--t1:240px;--t2:200px;--t3:260px;--l1:url(../img/stars-l1.svg);--l2:url(../img/stars-l2.svg);--l3:url(../img/stars-l3.svg);--art:url(../img/stars-art.svg)}
+
+/* ---------- basics ---------- */
+:root{color-scheme:dark;--art-level:.11;--gap:clamp(84px,8.4vw,128px);--side:clamp(20px,5vw,72px);--green:#74e0ad;--blue:#8fd3ff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{margin:0;font:18px/1.5 'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;color:#fff;background:var(--bg);overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased;transition:background-color .6s}
+h1,h2,p,dl,dd{margin:0}
+a{color:var(--sky)}a:hover{color:#fff}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;z-index:10;padding:12px 18px;border-radius:12px;background:#fff;color:#0a1236}.skip:focus{top:12px;color:#0a1236}
+.wrap{position:relative;max-width:1344px;margin-inline:auto;padding-inline:var(--side)}
+.split{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 56px}
+.pair{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:48px 72px}
+main{display:block;outline:0;overflow-x:clip}
+section{position:relative;padding-top:var(--gap);scroll-margin-top:20px}
+h1,h2{font-weight:300;text-wrap:balance}
+h1{flex:1 1 540px;font-size:clamp(56px,8.7vw,126px);line-height:.95;letter-spacing:-.035em}
+h2{flex:1 1 480px;max-width:760px;font-size:clamp(38px,5vw,72px);line-height:1.02;letter-spacing:-.022em}
+.big{line-height:.95;letter-spacing:-.03em}
+.pri,.sec{display:inline-flex;align-items:center;min-height:52px;text-decoration:none}
+.pri{justify-content:center;padding:0 28px;border-radius:26px;background:var(--sky);color:var(--onacc);font-weight:600;white-space:nowrap;transition:background-color .6s,transform .2s}.pri:hover{color:var(--onacc);transform:translateY(-2px)}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);transition:background-color .6s}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:11px}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;color:#fff;text-decoration:none;font-weight:700;font-size:clamp(19px,5.6vw,23px);letter-spacing:-.01em}.brand svg{flex:none;width:34px;height:33px}
+.links{display:flex;gap:32px;font-size:16px;font-weight:500}.links a{color:#fff;text-decoration:none;padding:10px 0}.links a:hover{color:var(--sky)}
+.top .pri{min-height:44px;padding:0 clamp(14px,4.6vw,20px);font-size:clamp(15px,4.2vw,16px)}
+.links [aria-current]{color:var(--sky)}
+
+/* ---------- the log ---------- */
+.sky{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,var(--n1),var(--n2) 55%,var(--bg))}
+.sky i{position:absolute;inset:0;opacity:var(--art-level);-webkit-mask:linear-gradient(#000 30%,transparent 90%);mask:linear-gradient(#000 30%,transparent 90%);background:var(--l1) 0 0/408px,var(--l2) 0 0/340px,var(--l3) 0 0/442px}
+.intro{padding:clamp(44px,5.4vw,80px) 0 clamp(40px,4.4vw,64px)}
+.intro .split{gap:28px 56px}
+.intro p{flex:1 1 320px;max-width:430px;font-size:20px;line-height:1.45;text-wrap:pretty}
+.log{padding-top:0;padding-bottom:var(--gap)}
+article{display:grid;grid-template-columns:minmax(180px,3fr) 7fr;gap:14px 40px;padding:clamp(30px,3.4vw,48px) 0;border-top:1px solid var(--line);scroll-margin-top:70px}
+.ver h2{flex:none;font-size:clamp(46px,5vw,72px);line-height:.95}
+.ver time{display:block;margin-top:10px;font-size:16px;color:var(--mute)}
+h3{margin:0;font-size:clamp(24px,2.3vw,30px);font-weight:500;line-height:1.25;text-wrap:balance}
+.did{max-width:720px}
+.did ul{margin:16px 0 0;padding:0 0 0 1.1em;color:var(--mute)}.did li{padding-left:4px;text-wrap:pretty}.did li+li{margin-top:8px}
+.fix{margin-top:18px;color:var(--mute);text-wrap:pretty}.fix b{color:#fff;font-weight:600}
+@media(max-width:700px){article{grid-template-columns:1fr}.ver{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}.ver time{margin:0}}
+
+/* ---------- footer ---------- */
+.strip{display:flex;height:8px}.strip i{flex:var(--g) 1 0;background:var(--c)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 40px;padding-block:32px 36px;font-size:16px;color:var(--mute)}.foot p{flex:1 0 100%;font-size:15px}.foot .maker{gap:14px;text-decoration:none;color:var(--mute);line-height:1.2}.maker b{display:block;margin-top:2px;font-size:22px;font-weight:600;color:#fff}.foot nav{display:flex;flex-wrap:wrap;gap:0 28px}.foot a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;color:#fff}
+@media(max-width:1040px){.links{gap:22px}}
+@media(max-width:900px){.links{display:none}}
+</style>
+</head>
+<body>
+<!-- Add each release at the top of the list. Write what people will notice, in plain words, from the app's own What's new text. -->
+<a class="skip" href="#top">Skip to the page</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../" aria-label="Homebase, home page"><svg viewBox="20 20 360 350" fill="#fff" aria-hidden="true"><path d="M365.02 204.98A6 6 0 0 1 356.54 204.98L200 48.44L43.46 204.98A6 6 0 0 1 34.98 204.98L31.76 201.76A6 6 0 0 1 30 197.51L30 54A24 24 0 0 1 54 30L346 30A24 24 0 0 1 370 54L370 197.51A6 6 0 0 1 368.24 201.76Z"/><path fill-rule="evenodd" d="M59.73 229.73A7 7 0 0 1 59.73 219.83L193.64 85.92A9 9 0 0 1 206.36 85.92L340.27 219.83A7 7 0 0 1 340.27 229.73L216.97 353.03A24 24 0 0 1 183.03 353.03ZM210.4 146.6A1.4 1.4 0 0 0 211.8 148L226.69 148A4 4 0 0 1 229.52 149.17L252.83 172.48A4 4 0 0 1 254 175.31L254 183.88A4 4 0 0 1 250 187.88L231.02 187.88A3.02 3.02 0 0 1 228 184.86L228 184.86A1.06 1.06 0 0 0 227.69 184.12L217.99 174.41A1.4 1.4 0 0 0 217 174L183 174A1.4 1.4 0 0 0 182.01 174.41L172.41 184.01A1.4 1.4 0 0 0 172 185L172 195A1.4 1.4 0 0 0 172.41 195.99L182.01 205.59A1.4 1.4 0 0 0 183 206L226.69 206A4 4 0 0 1 229.52 207.17L252.83 230.48A4 4 0 0 1 254 233.31L254 262.69A4 4 0 0 1 252.83 265.52L229.52 288.83A4 4 0 0 1 226.69 290L211.8 290A1.4 1.4 0 0 0 210.4 291.4L210.4 301A4 4 0 0 1 206.4 305L193.6 305A4 4 0 0 1 189.6 301L189.6 291.4A1.4 1.4 0 0 0 188.2 290L173.31 290A4 4 0 0 1 170.48 288.83L147.17 265.52A4 4 0 0 1 146 262.69L146 254.12A4 4 0 0 1 150 250.12L168.98 250.12A3.02 3.02 0 0 1 172 253.14L172 253.14A1.06 1.06 0 0 0 172.31 253.88L182.01 263.59A1.4 1.4 0 0 0 183 264L217 264A1.4 1.4 0 0 0 217.99 263.59L227.59 253.99A1.4 1.4 0 0 0 228 253L228 243A1.4 1.4 0 0 0 227.59 242.01L217.99 232.41A1.4 1.4 0 0 0 217 232L173.31 232A4 4 0 0 1 170.48 230.83L147.17 207.52A4 4 0 0 1 146 204.69L146 175.31A4 4 0 0 1 147.17 172.48L170.48 149.17A4 4 0 0 1 173.31 148L188.2 148A1.4 1.4 0 0 0 189.6 146.6L189.6 137A4 4 0 0 1 193.6 133L206.4 133A4 4 0 0 1 210.4 137Z"/></svg>Homebase</a>
+<nav class="links" aria-label="Main"><a href="../#follow">What it does</a><a href="../#ask">Ask AI</a><a href="../#themes">Themes</a><a href="../#data">Your data</a><a href="./" aria-current="page">What’s new</a></nav>
+<a class="pri" href="https://c8creative.github.io/Homebase/">Open Homebase</a>
+</div></header>
+
+<main id="top" tabindex="-1">
+<section class="intro">
+<div class="sky" aria-hidden="true"><i></i></div>
+<div class="wrap split">
+<h1>What’s new</h1>
+<p>Every version of Homebase, newest first. Updates arrive by themselves the next time you open the app, and your version number is at the bottom of its menu.</p>
+</div>
+</section>
+<section class="log">
+<div class="wrap">
+<article id="v2-4">
+<div class="ver"><h2>2.4</h2><time datetime="2026-12-27">December 27, 2026</time></div>
+<div class="did"><h3>Bring the spreadsheet you already keep</h3>
+<ul><li>Homebase reads spreadsheets you made yourself, with everyday headings such as Item, Money in and Spent.</li><li>If a file repeats spending you already have, it asks once: add only what’s new, or add everything.</li><li>Without an account, you can now sign out or start over. Starting over offers you a backup first.</li><li>It asks what to call you, and shows your Google picture if you sign in with Google. You can turn the picture off in Settings.</li></ul><p class="fix"><b>Fixed:</b> Your name, AI key and bank link are now put away when you sign out, so the next person on that browser doesn’t get them.</p></div>
+</article>
+<article id="v2-3">
+<div class="ver"><h2>2.3</h2><time datetime="2026-12-27">December 27, 2026</time></div>
+<div class="did"><h3>Install it like an app</h3>
+<ul><li>Add Homebase to your computer, phone or tablet. Settings shows you how, under Help &amp; about.</li><li>On iPhone and iPad, the Home Screen app goes straight to Google sign-in.</li><li>The tour shows where the themes are and lets you try one.</li><li>The logo is now one color.</li></ul><p class="fix"><b>Fixed:</b> Leaving the demo no longer gets stuck on the loading screen.</p></div>
+</article>
+<article id="v2-2">
+<div class="ver"><h2>2.2</h2><time datetime="2026-12-26">December 26, 2026</time></div>
+<div class="did"><h3>Eight themes and a new logo</h3>
+<ul><li>Pick a theme for the menu and background, from Snowfall to Sunset, in light or dark. Four of them move, and you can keep them still.</li><li>A new logo, and a simpler name: Homebase.</li><li>The version number is at the bottom of the menu. Choose it to see what’s new.</li></ul></div>
+</article>
+<article id="v2-1">
+<div class="ver"><h2>2.1</h2><time datetime="2026-12-26">December 26, 2026</time></div>
+<div class="did"><h3>Import a file from any bank or card</h3>
+<ul><li>Homebase works out the layout of a CSV or Quicken file. It asks when something is unclear and never guesses the account.</li><li>Possible duplicates are listed, so you decide what to keep.</li><li>Spending is easier to read: the amount, the budget and how far over you are, all on one line.</li><li>If a payment wasn’t paying off a loan or card, you can open it and say what it was.</li><li>Every page fits phones and tablets better.</li></ul><p class="fix"><b>Fixed:</b> Spending now shows when you’re over budget, even if friends paid you back that month.</p></div>
+</article>
+<article id="v2-0">
+<div class="ver"><h2>2.0</h2><time datetime="2026-12-26">December 26, 2026</time></div>
+<div class="did"><h3>Find your newest data</h3>
+<ul><li>Find newer data, in Settings, compares the copies of your budget so you can use the latest one.</li><li>Reminders tell you when an account that isn’t synced is due for an update, on a schedule you can set.</li><li>Bank sync says when accounts aren’t matched yet, and brings in more history once they are.</li></ul></div>
+</article>
+<article id="v1-4">
+<div class="ver"><h2>1.4</h2><time datetime="2026-12-26">December 26, 2026</time></div>
+<div class="did"><h3>A clearer Overview</h3>
+<ul><li>What needs your attention comes first.</li><li>A new chart shows all your money out, including what went toward debt.</li><li>Bills are simpler, and everything is tidier on phones.</li></ul></div>
+</article>
+<article id="v1-3">
+<div class="ver"><h2>1.3</h2><time datetime="2026-12-25">December 25, 2026</time></div>
+<div class="did"><h3>Paying off debt counts as progress</h3>
+<ul><li>The new Payoff plan compares ways to pay off what you owe and shows when you’d be debt-free.</li><li>Debt payments show as progress instead of spending.</li><li>Bank sync is here. It’s optional and uses SimpleFIN, a separate service.</li><li>Money you cover for other people can stay out of your spending, with a total of what you’re still owed.</li><li>Change a transaction’s category once, and Homebase can sort the next ones the same way.</li></ul></div>
+</article>
+<article id="v1-2">
+<div class="ver"><h2>1.2</h2><time datetime="2026-12-13">December 13, 2026</time></div>
+<div class="did"><h3>See next month’s bills coming</h3>
+<ul><li>Bills shows what’s due next month before it arrives.</li><li>Debts breaks down what you owe, account by account.</li><li>Tap a figure on Bills to see what it counts.</li></ul></div>
+</article>
+<article id="v1-1">
+<div class="ver"><h2>1.1</h2><time datetime="2026-12-13">December 13, 2026</time></div>
+<div class="did"><h3>Make the categories your own</h3>
+<ul><li>Search for a category, or add a new one, right from a transaction.</li><li>Rename, regroup or delete categories from Spending.</li><li>A new layout for phones and tablets.</li></ul></div>
+</article>
+<article id="v1-0">
+<div class="ver"><h2>1.0</h2><time datetime="2026-12-12">December 12, 2026</time></div>
+<div class="did"><h3>The first version</h3>
+<ul><li>Follow your money from the whole month down to a single purchase, with bills, debts and budgets alongside.</li><li>Sign in with Google to keep your budget in your own Google Drive, or use Homebase without an account.</li><li>Try everything first in a demo filled with made-up numbers.</li></ul></div>
+</article>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="strip" aria-hidden="true"><i style="--g:2042;--c:#e76624"></i><i style="--g:711;--c:#d28e05"></i><i style="--g:512;--c:#a0632f"></i><i style="--g:179;--c:#9887ef"></i><i style="--g:80;--c:#00a888"></i><i style="--g:20;--c:#0aac23"></i><i style="--g:671;--c:#8fd3ff"></i><i style="--g:1029;--c:#74e0ad"></i></div>
+<div class="wrap foot"><a class="maker" href="https://github.com/c8creative"><img src="../c8creative.svg" width="44" height="38" alt=""><span>Made by <b>c8creative</b></span></a><nav aria-label="Footer"><a href="./" aria-current="page">What’s new</a><a href="https://c8creative.github.io/Homebase/help.html">Help</a><a href="https://c8creative.github.io/Homebase/help.html#privacy">Privacy policy</a><a href="https://github.com/c8creative/Homebase">Source code</a></nav><p>© 2026 c8creative. Homebase isn’t financial advice.</p></div>
+</footer>
+</body>
+</html>

@@ -70,6 +70,12 @@ h2{flex:1 1 480px;max-width:760px;font-size:clamp(38px,5vw,72px);line-height:1.0
 /* a soft dark patch behind text that sits on a scene */
 .veil{position:relative;isolation:isolate}.veil::before{content:'';position:absolute;inset:-12px -24px;z-index:-1;background:var(--veil,transparent);filter:blur(20px);opacity:.9;border-radius:30px}
 
+/* ---------- announcement: one line above the header. It scrolls away; the header stays ---------- */
+.news{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 14px;min-height:48px;padding:8px var(--side);background:var(--panel);color:#fff;font-size:16px;line-height:1.35;text-decoration:none;text-align:center;transition:background-color .2s}.news:hover{background:var(--panel2)}
+.news b{font-weight:600}.news u{color:var(--sky);font-weight:600;text-underline-offset:3px;white-space:nowrap}
+.tag{display:inline-block;padding:2px 9px;border-radius:11px;background:#f2b705;color:#1b1400;font-size:14px;font-weight:700;line-height:1.4}
+@media(max-width:1100px){.news .more{display:none}}
+
 /* ---------- header ---------- */
 .top{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);transition:background-color .6s}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:11px}
@@ -147,7 +153,19 @@ h2{flex:1 1 480px;max-width:760px;font-size:clamp(38px,5vw,72px);line-height:1.0
 .when{line-height:1.25;font-size:16px}.when b{display:block;margin-bottom:6px;font-size:clamp(27px,3.6vw,52px);font-weight:300;line-height:1.08;letter-spacing:-.015em}.free .when b{color:var(--blue)}
 .later{margin-top:36px;margin-bottom:14px;text-align:right}
 
-/* ---------- 6. make it yours, and the last call ---------- */
+/* ---------- 6. being tested in Beta ---------- */
+.rep{display:grid;grid-template-columns:minmax(0,1fr);gap:32px clamp(32px,4vw,64px);margin-top:clamp(32px,4vw,56px)}@media(min-width:861px){.rep{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr}.paper{grid-area:1/2/3/3}}
+.rep .card{min-width:0;max-width:none;margin:0;padding-block:clamp(16px,2vw,24px)}.ch{padding-bottom:10px;font-size:20px;font-weight:600}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 16px;min-height:72px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;color:var(--mute);font-size:16px;line-height:1.35}.row b{display:block;color:#fff;font-size:18px;font-weight:600}
+.row input{color-scheme:light;width:24px;height:24px;margin:0;accent-color:var(--sky);cursor:pointer}
+.amt{font-size:24px;font-weight:300;color:#fff}.row:not(:has(:checked)) .amt{color:var(--mute)}
+.paper{min-height:560px;padding:clamp(24px,3.4vw,48px);border-radius:4px;background:#fff;color:#0a2540;font:16px/1.45 Arial,Helvetica,sans-serif;box-shadow:0 30px 90px rgba(0,0,0,.5)}
+.paper .pt{margin-bottom:6px;font-size:clamp(24px,2.6vw,30px);font-weight:700;line-height:1.2}.paper span{color:#52667d}
+.paper table{width:100%;margin:26px 0 24px;border-collapse:collapse;border-top:2px solid #0a2540}.paper td,.paper th{padding:11px 0;border-bottom:1px solid #d6dee8;text-align:left;font-weight:400}.paper td:last-child{text-align:right;font-variant-numeric:tabular-nums}.paper tfoot :is(th,td){border:0;font-weight:700;font-size:18px}
+.hc{margin-top:14px;font-size:14px}.hc b{display:block;margin-bottom:3px}
+.try .fine{margin-top:12px}
+
+/* ---------- 7. make it yours, and the last call ---------- */
 .scene{overflow:hidden;overflow:clip}
 #themes{margin-top:var(--gap);padding:clamp(110px,8.4vw,130px) 0 clamp(84px,7.6vw,120px);scroll-margin-top:60px}
 #themes h2{font-size:clamp(48px,8vw,120px)}
@@ -159,7 +177,7 @@ h2{flex:1 1 480px;max-width:760px;font-size:clamp(38px,5vw,72px);line-height:1.0
 .calm{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 20px;text-align:center}.calm .thb{padding-left:18px;min-height:48px}
 .cta{min-height:clamp(440px,40vw,580px);display:flex;align-items:center;padding:0}.cta .wrap{width:100%;padding-block:80px 130px}.cta h2{max-width:900px;font-size:clamp(50px,8.4vw,124px)}.cta .go2{margin-top:32px}.cta .sec{color:#fff}
 
-/* ---------- 7. install it ---------- */
+/* ---------- 8. install it ---------- */
 .inst{margin-top:28px}.inst .pri{border:0}
 .how{list-style:none;margin:28px 0 0;padding:0}.how li{padding:16px 0;border-top:1px solid var(--line);color:var(--mute);text-wrap:pretty}.how li:last-child{border-bottom:1px solid var(--line)}.how b{display:block;color:#fff;font-weight:600;font-size:20px;line-height:1.35}
 .apps{position:relative;flex:1 1 460px;max-width:640px;padding:0 0 56px clamp(24px,7vw,64px)}
@@ -167,7 +185,7 @@ h2{flex:1 1 480px;max-width:760px;font-size:clamp(38px,5vw,72px);line-height:1.0
 .win p{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;font-size:14px;font-weight:600}.win p svg{width:18px;height:auto}.win p span{margin-right:auto}.win p i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.26)}
 .mini{position:absolute;left:0;bottom:0;width:clamp(104px,28%,170px);height:auto;aspect-ratio:390/800;border-width:5px;border-radius:24px}.mini img{width:100%;height:auto}
 
-/* ---------- 8 and 9. your data, free to start ---------- */
+/* ---------- 9 and 10. your data, free to start ---------- */
 dl{margin-top:clamp(32px,4vw,56px)}dl>div{padding:24px 0;display:flex;flex-wrap:wrap;gap:6px 40px;border-top:1px solid var(--line)}dl>div:last-child{border-bottom:1px solid var(--line)}
 dt{flex:1 1 260px;font-size:24px;font-weight:500;line-height:1.3}dd{flex:2 1 420px;max-width:700px}
 .open{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}.open .sec{min-height:44px}
@@ -192,7 +210,7 @@ summary svg{flex:none;transition:transform .2s}details[open] summary svg{transfo
 .rv{--an:up;--a:0px;--z:230px}
 .say.rv{--a:30px;--z:280px}.thb.rv:nth-child(even){--a:50px;--z:280px}
 .step.rv{--an:left;--z:240px}.step em.rv{--an:bar;--a:80px;--z:420px}
-.cmp.rv{--an:lift;--z:420px}.card.rv,.win.rv{--an:lift;--z:380px}.fone.rv{--an:fone;--z:400px}.shot.rv{--an:tilt;--z:420px}
+.cmp.rv{--an:lift;--z:420px}.card.rv,.win.rv,.paper.rv{--an:lift;--z:380px}.fone.rv{--an:fone;--z:400px}.shot.rv{--an:tilt;--z:420px}
 .me.rv{--an:right;--a:60px;--z:320px}.it.rv{--an:left;--a:100px;--z:380px}
 .b1.rv{--an:grow;--a:60px;--z:460px}.b2.rv{--an:sweep;--a:40px;--z:520px}
 @media screen and (prefers-reduced-motion:no-preference){
@@ -226,11 +244,12 @@ html:not(.still) .rv.wait.go,html:not(.still) .cmp.wait.go:not(.used) :is(.sheet
 @keyframes fall{to{transform:translate3d(0,var(--t),0)}}@keyframes drift{to{transform:translate3d(calc(-1*var(--t)),var(--t),0)}}@keyframes wave{to{transform:translate3d(calc(-1*var(--t)),0,0)}}@keyframes twinkle{from{opacity:.4}}@keyframes bob{from{transform:translateY(5px) rotate(-1.4deg)}to{transform:translateY(-5px) rotate(1.4deg)}}
 </style>
 <!-- without scripts the page still reads in full; only the controls that need them are hidden -->
-<noscript><style>.wearing,.dots,.picks,.calm,.chips,.extra,.cmp input{display:none}</style></noscript>
+<noscript><style>.wearing,.dots,.picks,.calm,.chips,.extra,.cmp input,.row input{display:none}</style></noscript>
 </head>
 <body>
-<!-- Links always open the main app, never Beta. The demo button starts the walkthrough in the light Classic theme. -->
+<!-- Links open the main app, never Beta, except in the Beta section and its banner. The demo button starts the walkthrough in the light Classic theme. -->
 <a class="skip" href="#top">Skip to the page</a>
+<aside aria-label="Announcement"><a class="news" href="#beta"><span class="tag">Beta</span><span><b>Reports is ready to test.</b><span class="more"> Turn your spending into a PDF for your tax preparer, your employer or yourself.</span></span><u>See how to try it</u></a></aside>
 <header class="top"><div class="wrap">
 <a class="brand" href="#top" aria-label="Homebase, back to top"><svg viewBox="20 20 360 350" fill="#fff" aria-hidden="true"><path d="M365.02 204.98A6 6 0 0 1 356.54 204.98L200 48.44L43.46 204.98A6 6 0 0 1 34.98 204.98L31.76 201.76A6 6 0 0 1 30 197.51L30 54A24 24 0 0 1 54 30L346 30A24 24 0 0 1 370 54L370 197.51A6 6 0 0 1 368.24 201.76Z"/><path fill-rule="evenodd" d="M59.73 229.73A7 7 0 0 1 59.73 219.83L193.64 85.92A9 9 0 0 1 206.36 85.92L340.27 219.83A7 7 0 0 1 340.27 229.73L216.97 353.03A24 24 0 0 1 183.03 353.03ZM210.4 146.6A1.4 1.4 0 0 0 211.8 148L226.69 148A4 4 0 0 1 229.52 149.17L252.83 172.48A4 4 0 0 1 254 175.31L254 183.88A4 4 0 0 1 250 187.88L231.02 187.88A3.02 3.02 0 0 1 228 184.86L228 184.86A1.06 1.06 0 0 0 227.69 184.12L217.99 174.41A1.4 1.4 0 0 0 217 174L183 174A1.4 1.4 0 0 0 182.01 174.41L172.41 184.01A1.4 1.4 0 0 0 172 185L172 195A1.4 1.4 0 0 0 172.41 195.99L182.01 205.59A1.4 1.4 0 0 0 183 206L226.69 206A4 4 0 0 1 229.52 207.17L252.83 230.48A4 4 0 0 1 254 233.31L254 262.69A4 4 0 0 1 252.83 265.52L229.52 288.83A4 4 0 0 1 226.69 290L211.8 290A1.4 1.4 0 0 0 210.4 291.4L210.4 301A4 4 0 0 1 206.4 305L193.6 305A4 4 0 0 1 189.6 301L189.6 291.4A1.4 1.4 0 0 0 188.2 290L173.31 290A4 4 0 0 1 170.48 288.83L147.17 265.52A4 4 0 0 1 146 262.69L146 254.12A4 4 0 0 1 150 250.12L168.98 250.12A3.02 3.02 0 0 1 172 253.14L172 253.14A1.06 1.06 0 0 0 172.31 253.88L182.01 263.59A1.4 1.4 0 0 0 183 264L217 264A1.4 1.4 0 0 0 217.99 263.59L227.59 253.99A1.4 1.4 0 0 0 228 253L228 243A1.4 1.4 0 0 0 227.59 242.01L217.99 232.41A1.4 1.4 0 0 0 217 232L173.31 232A4 4 0 0 1 170.48 230.83L147.17 207.52A4 4 0 0 1 146 204.69L146 175.31A4 4 0 0 1 147.17 172.48L170.48 149.17A4 4 0 0 1 173.31 148L188.2 148A1.4 1.4 0 0 0 189.6 146.6L189.6 137A4 4 0 0 1 193.6 133L206.4 133A4 4 0 0 1 210.4 137Z"/></svg><span>Homebase</span></a>
 <nav class="links" aria-label="Main"><a href="#follow">What it does</a><a href="#ask">Ask AI</a><a href="#themes">Themes</a><a href="#data">Your data</a><a href="updates/">What’s new</a></nav>
@@ -412,7 +431,45 @@ html:not(.still) .rv.wait.go,html:not(.still) .cmp.wait.go:not(.used) :is(.sheet
 <p class="wrap fine" style="margin-top:16px">The demo’s five debts, $42,669 in all. The longer the band, the longer it takes.</p>
 </section>
 
-<!-- ---------- 6. make it yours ---------- -->
+<!-- ---------- 6. being tested in Beta. This is the only place that links to Beta. Take it and the banner out, or point them at the main app, when Reports goes to everyone ---------- -->
+<section id="beta">
+<div class="wrap split">
+<h2 class="rv">Help us test Reports.</h2>
+<p class="say rv">Tick the categories that count, say how much of each, and Homebase makes a report you can hand to a tax preparer, an employer or keep for yourself. It’s in Beta now, before it goes to everyone.</p>
+</div>
+<div class="wrap rep">
+<fieldset class="card rv">
+<legend class="sr">Categories in this report</legend>
+<p class="ch">Tick what was for work</p>
+<label class="row"><input type="checkbox" data-c="21687" data-l="Utilities" data-h="Electric &amp; internet: 25% of each transaction" checked><span><b>Electric &amp; internet</b>25% of each bill</span><span class="amt">$216.87</span></label>
+<label class="row"><input type="checkbox" data-c="17000" data-l="Utilities" data-h="Phone: 40% of each transaction" checked><span><b>Phone</b>40% of each bill</span><span class="amt">$170.00</span></label>
+<label class="row"><input type="checkbox" data-c="55147" data-l="Supplies" data-h="Online orders: 8 of 15 transactions" checked><span><b>Online orders</b>8 of 15 orders</span><span class="amt">$551.47</span></label>
+<label class="row"><input type="checkbox" data-c="89999" data-l="Office expense" data-h="Other shopping: 1 of 7 transactions" checked><span><b>Other shopping</b>1 of 7 purchases</span><span class="amt">$899.99</span></label>
+<label class="row"><input type="checkbox" data-c="825000" data-l="Rent or lease" data-h=""><span><b>Rent</b>All of it</span><span class="amt">$8,250.00</span></label>
+</fieldset>
+<div class="paper rv">
+<p class="pt">Side work expenses</p>
+<p>January 1 to December 31, 2026<br><span>Prepared by Alex with Homebase</span></p>
+<table><caption class="sr">Expenses</caption><tbody id="lines"><tr><td>Office expense</td><td>$899.99</td></tr><tr><td>Supplies</td><td>$551.47</td></tr><tr><td>Utilities</td><td>$386.87</td></tr></tbody><tfoot><tr><th scope="row">Total</th><td id="sum">$1,838.33</td></tr></tfoot></table>
+<p class="hc" id="hows"><b>How amounts were counted</b><span id="how">Electric &amp; internet: 25% of each transaction<br>Phone: 40% of each transaction<br>Online orders: 8 of 15 transactions<br>Other shopping: 1 of 7 transactions</span></p>
+<p class="hc"><span>Every transaction is listed after this page. This report organizes your records. It isn’t tax advice.</span></p>
+<p class="sr" id="sumsaid" aria-live="polite"></p>
+</div>
+<div class="try">
+<div class="go2"><a class="pri" href="https://c8creative.github.io/Homebase/beta/?demo&amp;theme=light&amp;style=classic#reports">Try Reports in Beta</a><a class="sec" href="https://c8creative.github.io/Homebase/beta/">Open Beta with your own numbers</a></div>
+<p class="fine">Also in Beta: the Insights button now has its name on it, and the month picker is smaller.</p>
+</div>
+</div>
+<div class="wrap">
+<dl>
+<div class="rv"><dt>Start with the demo</dt><dd>Make a report from made-up numbers and save it as a PDF or a spreadsheet. No sign&#8209;up needed.</dd></div>
+<div class="rv"><dt>Then try your own</dt><dd>Beta keeps its own copy of your budget, so testing doesn’t change your regular Homebase. Already using Homebase? Choose <b>Copy my data from Homebase</b> on Beta’s first screen.</dd></div>
+<div class="rv"><dt>Tell us what’s off</dt><dd>What was confusing? What would your tax preparer or employer ask for? Email <a href="mailto:josh@c8creates.com?subject=Homebase%20Beta">josh@c8creates.com</a>, and leave out account numbers and statements.</dd></div>
+</dl>
+</div>
+</section>
+
+<!-- ---------- 7. make it yours ---------- -->
 <section id="themes" class="scene">
 <div class="sc" aria-hidden="true"><div class="tiles"><i></i><i></i><i></i><s></s></div></div>
 <div class="wrap">
@@ -433,7 +490,7 @@ html:not(.still) .rv.wait.go,html:not(.still) .cmp.wait.go:not(.used) :is(.sheet
 </div>
 </section>
 
-<!-- ---------- 7. install it ---------- -->
+<!-- ---------- 8. install it ---------- -->
 <section id="install">
 <div class="wrap pair">
 <div class="half">
@@ -454,7 +511,7 @@ html:not(.still) .rv.wait.go,html:not(.still) .cmp.wait.go:not(.used) :is(.sheet
 </div>
 </section>
 
-<!-- ---------- 8. your data ---------- -->
+<!-- ---------- 9. your data ---------- -->
 <section id="data">
 <div class="wrap split">
 <h2 class="rv">Your data stays yours.</h2>
@@ -471,7 +528,7 @@ html:not(.still) .rv.wait.go,html:not(.still) .cmp.wait.go:not(.used) :is(.sheet
 </div>
 </section>
 
-<!-- ---------- 9. free to start ---------- -->
+<!-- ---------- 10. free to start ---------- -->
 <section class="free2">
 <div class="wrap pair">
 <div class="a">
@@ -487,7 +544,7 @@ html:not(.still) .rv.wait.go,html:not(.still) .cmp.wait.go:not(.used) :is(.sheet
 </div>
 </section>
 
-<!-- ---------- 10. last call ---------- -->
+<!-- ---------- 11. last call ---------- -->
 <section class="scene cta" aria-label="Try the demo">
 <div class="sc" aria-hidden="true"><div class="tiles"><i></i><i></i><i></i><s></s></div></div>
 <div class="wrap">
@@ -559,6 +616,14 @@ asks.forEach((b,i)=>b.onclick=()=>{clearInterval(timer);press(asks,b);$('.me').t
 
 /* debt */
 $('#extra').oninput=e=>{const p=PLAN[e.target.value/25];$('.extra output').textContent='$'+e.target.value;$('.b1').style.setProperty('--w',(p[1]/247*100).toFixed(2)+'%');$('#freeby').textContent=p[0];$('#freecost').textContent=p[2]};
+
+/* the sample report: the demo's own report, added up in cents */
+const ticks=$$('.row input'),usd=c=>(c/100).toLocaleString('en-US',{style:'currency',currency:'USD'}),ORDER=['Office expense','Rent or lease','Supplies','Utilities'];
+const report=()=>{const on=ticks.filter(t=>t.checked),sums={};let all=0;on.forEach(t=>{const c=+t.dataset.c;sums[t.dataset.l]=(sums[t.dataset.l]||0)+c;all+=c});
+  $('#lines').replaceChildren(...ORDER.filter(l=>sums[l]).map(l=>{const r=document.createElement('tr');r.append(...[l,usd(sums[l])].map(x=>{const d=document.createElement('td');d.textContent=x;return d}));return r}));
+  $('#sum').textContent=usd(all);$('#sumsaid').textContent='Report total '+usd(all);
+  const how=on.map(t=>t.dataset.h).filter(Boolean);$('#hows').hidden=!how.length;$('#how').replaceChildren(...how.flatMap((x,i)=>i?[document.createElement('br'),x]:[x]))};
+ticks.forEach(t=>t.onchange=report);if(ticks.some(t=>t.checked!==t.defaultChecked))report(); // some browsers bring back old ticks on reload
 
 /* the animation switch */
 $('#calm').onclick=e=>{const off=root.classList.toggle('still');e.target.setAttribute('aria-pressed',off);e.target.textContent=off?'Turn animation on':'Turn animation off'};

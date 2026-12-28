@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://homebasemoney.app/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Where did my money go? One month of money splitting into bills, food, shopping, debt and what was kept.">
+<meta property="og:image:alt" content="Where did my money go? One month of money splitting into bills, food, shopping, debt, investing and what was kept.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon-tab.png" media="(prefers-color-scheme: light)"><link rel="icon" href="icon-dark-tab.png" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -35,9 +35,9 @@
 [data-th=sunset]{--bg:#170f22;--panel:#3a264f;--panel2:#4a325f;--mute:#d6c2d5;--sky:#bfc4ff;--line:rgba(191,196,255,.18);--onacc:#271a3b;--n1:#1a102d;--n2:#351632;--n3:#481f2e;--art:url(img/sunset-art.svg)}
 [data-th=confetti]{--bg:#061525;--panel:#0f3054;--panel2:#13395f;--mute:#a9c3db;--sky:#8fd3ff;--line:rgba(143,211,255,.18);--onacc:#0a2540;--veil:#051423;--n1:#051322;--n2:#061627;--n3:#07192c;--t1:240px;--l1:url(img/confetti-l1.svg)}
 [data-th=contours]{--bg:#061525;--panel:#0f3054;--panel2:#13395f;--mute:#a9c3db;--sky:#8fd3ff;--line:rgba(143,211,255,.18);--onacc:#0a2540;--veil:#051423;--n1:#051322;--n2:#061729;--n3:#071b30;--t1:240px;--l1:url(img/contours-l1.svg)}
-/* the little swatches on the theme buttons */
-[data-set=stars]{--sw:linear-gradient(180deg,#1a1a52,#5b46b5)}[data-set=snow]{--sw:linear-gradient(180deg,#0e3763,#a9d4f5)}[data-set=blossom]{--sw:linear-gradient(180deg,#5b2747,#f4a9c4)}[data-set=ocean]{--sw:linear-gradient(180deg,#074860,#35b6cf)}
-[data-set=candy]{--sw:linear-gradient(135deg,#d57fc4,#6f9fe6)}[data-set=sunset]{--sw:linear-gradient(180deg,#552450,#ff9d5c)}[data-set=confetti]{--sw:conic-gradient(#ff5c8a 0 25%,#f2b705 0 50%,#74e0ad 0 75%,#8fd3ff 0)}[data-set=contours]{--sw:repeating-radial-gradient(circle at 30% 30%,#0b2c4e 0 4px,#9cc3ee 4px 6px)}
+/* the little swatches in the theme menu, and on its button */
+:is([data-set=stars],[data-th=stars] .now){--sw:linear-gradient(180deg,#1a1a52,#5b46b5)}:is([data-set=snow],[data-th=snow] .now){--sw:linear-gradient(180deg,#0e3763,#a9d4f5)}:is([data-set=blossom],[data-th=blossom] .now){--sw:linear-gradient(180deg,#5b2747,#f4a9c4)}:is([data-set=ocean],[data-th=ocean] .now){--sw:linear-gradient(180deg,#074860,#35b6cf)}
+:is([data-set=candy],[data-th=candy] .now){--sw:linear-gradient(135deg,#d57fc4,#6f9fe6)}:is([data-set=sunset],[data-th=sunset] .now){--sw:linear-gradient(180deg,#552450,#ff9d5c)}:is([data-set=confetti],[data-th=confetti] .now){--sw:conic-gradient(#ff5c8a 0 25%,#f2b705 0 50%,#74e0ad 0 75%,#8fd3ff 0)}:is([data-set=contours],[data-th=contours] .now){--sw:repeating-radial-gradient(circle at 30% 30%,#0b2c4e 0 4px,#9cc3ee 4px 6px)}
 
 /* ---------- basics ---------- */
 :root{color-scheme:dark;--art-level:.11;--gap:clamp(84px,8.4vw,128px);--side:clamp(20px,5vw,72px);--green:#74e0ad;--blue:#8fd3ff}
@@ -81,6 +81,14 @@ h2{flex:1 1 480px;max-width:760px;font-size:clamp(38px,5vw,72px);line-height:1.0
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:11px}
 .brand{display:flex;align-items:center;gap:10px;min-height:44px;color:#fff;text-decoration:none;font-weight:700;font-size:clamp(19px,5.6vw,23px);letter-spacing:-.01em}.brand svg{flex:none;width:34px;height:33px}
 .links{display:flex;gap:32px;font-size:16px;font-weight:500}.links a{color:#fff;text-decoration:none;padding:10px 0}.links a:hover{color:var(--sky)}
+.tools{display:flex;align-items:center;gap:12px}.top .sm{display:none}
+.wear{position:relative}.now{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 12px 0 8px;border:1px solid var(--line);border-radius:22px;background:none;font-size:16px;font-weight:500;transition:background-color .2s}.now:hover,.now[aria-expanded=true]{background:rgba(255,255,255,.1)}.now svg{transition:transform .2s}.now[aria-expanded=true] svg{transform:rotate(180deg)}
+.now i,.thb i{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:var(--sw)}
+.menu{position:absolute;right:0;top:calc(100% + 12px);width:392px;max-height:calc(100dvh - 130px);overflow:auto;padding:20px;border-radius:22px;border:1px solid var(--line);background:var(--panel);box-shadow:0 24px 70px rgba(0,0,0,.55)}.menu[hidden]{display:none}.menu b{font-size:20px;font-weight:600}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:16px 0 12px}
+.thb{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 10px;border:0;border-radius:14px;background:none;font-size:16px;font-weight:500;text-align:left;line-height:1.2}.thb:hover{background:rgba(255,255,255,.08)}.thb[aria-pressed=true]{background:#fff;color:#0a1236}.thb[aria-pressed=true] i{border-color:rgba(10,18,54,.2)}
+.calm{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:10px 10px 0;border:0;border-top:1px solid var(--line);background:none;font-size:16px;font-weight:500}.calm i{position:relative;width:46px;height:28px;border-radius:14px;background:rgba(255,255,255,.24);transition:background-color .2s}.calm i::after{content:'';position:absolute;left:4px;top:4px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}.calm[aria-checked=true] i{background:var(--sky)}.calm[aria-checked=true] i::after{transform:translateX(18px);background:var(--onacc)}
+@media(prefers-reduced-motion:reduce){.calm{display:none}}
 .top .pri{min-height:44px;padding:0 clamp(14px,4.6vw,20px);font-size:clamp(15px,4.2vw,16px)}
 
 /* ---------- scenes: the theme's art, kept faint so text stays easy to read ---------- */
@@ -102,18 +110,15 @@ h2{flex:1 1 480px;max-width:760px;font-size:clamp(38px,5vw,72px);line-height:1.0
 .hero{padding:clamp(44px,5.4vw,80px) 0 clamp(56px,6vw,88px)}
 .hero .split{gap:32px 56px}
 .lead{flex:1 1 320px;max-width:400px;display:flex;flex-direction:column;gap:22px}.lead p:first-child{font-size:20px;line-height:1.45;text-wrap:pretty}
-.flow{position:relative;height:535px;margin-top:clamp(36px,4vw,60px)}
+.flow{position:relative;height:571px;margin-top:clamp(36px,4vw,60px)}
 .flow svg{position:absolute;left:0;top:0;width:66%;height:100%;display:block;overflow:visible}
 .flow path{transition:opacity .35s}.ribs .dim{opacity:.16}
 .lane{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:0 72;stroke-dashoffset:var(--o);vector-effect:non-scaling-stroke;opacity:.62}.lane.dim{opacity:.1}
-.min{position:absolute;left:max(var(--side),calc(50% - 600px));top:52px;line-height:1.1;font-size:17px;font-weight:600}.min b{display:block;margin-top:4px;font-size:clamp(32px,3.6vw,48px);font-weight:300;color:var(--green)}
+.min{position:absolute;left:max(var(--side),calc(50% - 600px));top:70px;line-height:1.1;font-size:17px;font-weight:600}.min b{display:block;margin-top:4px;font-size:clamp(32px,3.6vw,48px);font-weight:300;color:var(--green)}
 .fl{position:absolute;left:calc(66% + 8px);display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;border:0;border-radius:22px;background:none;white-space:nowrap;transition:opacity .35s,background-color .2s}.fl:hover,.fl[aria-pressed=true]{background:rgba(255,255,255,.12)}.fl.dim{opacity:.62}
 .fl b{font-weight:600;font-size:17px}.fl span{font-weight:300;font-size:26px}
 .below{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 48px;margin-top:26px}
 #inside{flex:1 1 380px;max-width:640px;min-height:81px;text-wrap:pretty}
-.wearing b{color:#fff;font-weight:600}
-.dots{display:flex;flex-wrap:wrap;margin-left:-8px}
-.dot{flex:none;width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center}.dot span{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:var(--sw);transition:transform .2s}.dot:hover span{transform:scale(1.12)}.dot[aria-pressed=true] span{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.28)}
 
 /* ---------- 2. spreadsheet and Homebase, side by side ---------- */
 .versus{padding-top:clamp(64px,6.4vw,100px)}
@@ -153,7 +158,16 @@ h2{flex:1 1 480px;max-width:760px;font-size:clamp(38px,5vw,72px);line-height:1.0
 .when{line-height:1.25;font-size:16px}.when b{display:block;margin-bottom:6px;font-size:clamp(27px,3.6vw,52px);font-weight:300;line-height:1.08;letter-spacing:-.015em}.free .when b{color:var(--blue)}
 .later{margin-top:36px;margin-bottom:14px;text-align:right}
 
-/* ---------- 6. being tested in Beta ---------- */
+/* ---------- 6. investments ---------- */
+.say .tag{display:block;width:max-content;margin-bottom:12px}
+.grow{position:relative;height:460px;margin-top:clamp(120px,9vw,136px);margin-bottom:52px}
+.grow svg{position:absolute;left:0;top:0;width:66%;height:100%;display:block;overflow:visible}.grow path{transition:opacity .35s}.grow path.dim{opacity:.16}.bal{fill:none;stroke:#fff;stroke-width:3;stroke-linejoin:round;vector-effect:non-scaling-stroke}.mk{fill:var(--sky);fill-opacity:.6}
+.grow .min{top:-34px}.grow .min b{color:#d6e26a}.grow .min span{display:block;margin-top:4px;font-size:16px;font-weight:400;color:var(--mute)}
+.gl{position:absolute;left:calc(66% + 8px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:56px;padding:2px 14px;border:0;border-radius:16px;background:none;line-height:1.15;text-align:left;translate:0 -50%;transition:opacity .35s,background-color .2s}.gl:hover,.gl[aria-pressed=true]{background:rgba(255,255,255,.12)}.gl.dim{opacity:.62}.gl b{font-size:17px;font-weight:600}.gl span{font-size:28px;font-weight:300}
+.mo{position:absolute;left:0;top:100%;width:66%;height:34px;font-size:16px;color:var(--mute)}.mo span{position:absolute;top:8px;padding-left:8px}
+#growth{flex:1 1 380px;max-width:640px;min-height:81px;text-wrap:pretty}
+
+/* ---------- 7. reports ---------- */
 .rep{display:grid;grid-template-columns:minmax(0,1fr);gap:32px clamp(32px,4vw,64px);margin-top:clamp(32px,4vw,56px)}@media(min-width:861px){.rep{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr}.paper{grid-area:1/2/3/3}}
 .rep .card{min-width:0;max-width:none;margin:0;padding-block:clamp(16px,2vw,24px)}.ch{padding-bottom:10px;font-size:20px;font-weight:600}
 .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 16px;min-height:72px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;color:var(--mute);font-size:16px;line-height:1.35}.row b{display:block;color:#fff;font-size:18px;font-weight:600}
@@ -164,17 +178,10 @@ h2{flex:1 1 480px;max-width:760px;font-size:clamp(38px,5vw,72px);line-height:1.0
 .paper table{width:100%;margin:26px 0 24px;border-collapse:collapse;border-top:2px solid #0a2540}.paper td,.paper th{padding:11px 0;border-bottom:1px solid #d6dee8;text-align:left;font-weight:400}.paper td:last-child{text-align:right;font-variant-numeric:tabular-nums}.paper tfoot :is(th,td){border:0;font-weight:700;font-size:18px}
 .hc{margin-top:14px;font-size:14px}.hc b{display:block;margin-bottom:3px}
 .try .fine{margin-top:12px}
+.testing{margin-top:clamp(32px,4vw,56px);padding:24px 0;border-block:1px solid var(--line);color:var(--mute)}.testing span{display:block;max-width:860px;text-wrap:pretty}.testing b{color:#fff;font-weight:600}
 
-/* ---------- 7. make it yours, and the last call ---------- */
+/* ---------- 11. the last call ---------- */
 .scene{overflow:hidden;overflow:clip}
-#themes{margin-top:var(--gap);padding:clamp(110px,8.4vw,130px) 0 clamp(84px,7.6vw,120px);scroll-margin-top:60px}
-#themes h2{font-size:clamp(48px,8vw,120px)}
-#themes .say{margin-top:28px;max-width:560px;font-size:20px;line-height:1.45;color:#fff}
-.picks{display:flex;flex-wrap:wrap;gap:10px;max-width:800px;margin-top:40px}
-.thb{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 18px 8px 10px;border-radius:28px;border:1px solid rgba(255,255,255,.22);background:var(--bg);font-weight:500;white-space:nowrap}.thb:hover{border-color:#fff}.thb[aria-pressed=true]{background:#fff;color:#0a1236;border-color:#fff}
-.thb span{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:var(--sw)}
-.shot{width:100%;max-width:1000px;height:auto;margin:clamp(36px,4vw,56px) auto 0;border-radius:18px;border:1px solid rgba(255,255,255,.2);box-shadow:0 30px 90px rgba(0,0,0,.5)}
-.calm{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 20px;text-align:center}.calm .thb{padding-left:18px;min-height:48px}
 .cta{min-height:clamp(440px,40vw,580px);display:flex;align-items:center;padding:0}.cta .wrap{width:100%;padding-block:80px 130px}.cta h2{max-width:900px;font-size:clamp(50px,8.4vw,124px)}.cta .go2{margin-top:32px}.cta .sec{color:#fff}
 
 /* ---------- 8. install it ---------- */
@@ -199,18 +206,19 @@ summary svg{flex:none;transition:transform .2s}details[open] summary svg{transfo
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 40px;padding-block:32px 36px;font-size:16px;color:var(--mute)}.foot p{flex:1 0 100%;font-size:15px}.foot .maker{gap:14px;text-decoration:none;color:var(--mute);line-height:1.2}.maker b{display:block;margin-top:2px;font-size:22px;font-weight:600;color:#fff}.foot nav{display:flex;flex-wrap:wrap;gap:0 28px}.foot a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;color:#fff}
 
 /* ---------- small screens ---------- */
-@media(max-width:1040px){.links{gap:22px}}
-@media(max-width:900px){.links{display:none}}
-@media(max-width:640px){.flow svg{width:50%}.min{top:0}.min b{font-size:26px}.fl{left:calc(50% + 2px);gap:7px;padding:0 8px}.fl b{font-size:15px}.fl span{font-size:19px}.cmp{aspect-ratio:auto;height:560px}.shot{width:760px;max-width:none}}
-@media(max-width:360px){.flow svg{width:44%}.fl{left:44%}}
+@media(max-width:1160px){.links{gap:22px}}
+@media(max-width:1090px){.links{display:none}}
+@media(max-width:640px){.wear{position:static}.menu{left:var(--side);right:var(--side);top:calc(100% + 8px);width:auto}.now{padding-right:9px;gap:5px}.now span{display:none}.flow svg{width:50%}.min{top:0}.min b{font-size:26px}.grow{margin-top:96px}.grow svg,.mo{width:50%}.grow .min{top:-70px}.gl{left:calc(50% + 2px);padding:2px 8px}.gl b{font-size:15px}.gl span{font-size:22px}.mo span:nth-child(even){display:none}.fl{left:calc(50% + 2px);gap:7px;padding:0 8px}.fl b{font-size:15px}.fl span{font-size:19px}.cmp{aspect-ratio:auto;height:560px}}
+@media(max-width:480px){.tools{gap:8px}.top .lg{display:none}.top .sm{display:inline}}
+@media(max-width:360px){.thb{gap:8px;padding-inline:6px;font-size:15px}.flow svg{width:44%}.fl{left:44%}.grow svg,.mo{width:44%}.gl{left:44%}}
 
 /* ---------- motion ----------
    Everything here stops with the page's own switch (.still) and with the device's reduced-motion setting.
    .rv elements arrive as you scroll: --an is the move, --a and --z are how far into the screen it starts and ends. */
 .rv{--an:up;--a:0px;--z:230px}
-.say.rv{--a:30px;--z:280px}.thb.rv:nth-child(even){--a:50px;--z:280px}
+.say.rv{--a:30px;--z:280px}
 .step.rv{--an:left;--z:240px}.step em.rv{--an:bar;--a:80px;--z:420px}
-.cmp.rv{--an:lift;--z:420px}.card.rv,.win.rv,.paper.rv{--an:lift;--z:380px}.fone.rv{--an:fone;--z:400px}.shot.rv{--an:tilt;--z:420px}
+.grow svg.rv{--an:sweep;--a:60px;--z:520px}.cmp.rv{--an:lift;--z:420px}.card.rv,.win.rv,.paper.rv{--an:lift;--z:380px}.fone.rv{--an:fone;--z:400px}
 .me.rv{--an:right;--a:60px;--z:320px}.it.rv{--an:left;--a:100px;--z:380px}
 .b1.rv{--an:grow;--a:60px;--z:460px}.b2.rv{--an:sweep;--a:40px;--z:520px}
 @media screen and (prefers-reduced-motion:no-preference){
@@ -238,22 +246,35 @@ html:not(.still) .cmp.wait:not(.used) .sheet{animation:wipe 1.4s .5s cubic-bezie
 html:not(.still) .rv.wait.go,html:not(.still) .cmp.wait.go:not(.used) :is(.sheet,.grip){animation-play-state:running}
 }
 @keyframes up{from{opacity:0;translate:0 70px}}@keyframes pop{from{opacity:0;translate:-18px 0}}@keyframes left{from{opacity:0;translate:-90px 0}}@keyframes right{from{opacity:0;translate:90px 0}}
-@keyframes lift{from{opacity:0;translate:0 130px;scale:.94}}@keyframes fone{from{opacity:0;translate:0 170px;rotate:7deg}}@keyframes tilt{from{opacity:0;transform:perspective(1300px) rotateX(24deg) translateY(130px) scale(.92)}}
+@keyframes lift{from{opacity:0;translate:0 130px;scale:.94}}@keyframes fone{from{opacity:0;translate:0 170px;rotate:7deg}}
 @keyframes bar{from{width:0}}@keyframes grow{from{flex-basis:0%}}@keyframes sweep{from{clip-path:inset(0 100% 0 0)}}@keyframes wipe{from{clip-path:inset(0 3% 0 0)}}@keyframes drag{from{left:97%}}@keyframes rising{from{translate:0 190px}}@keyframes sail{from{translate:75% 0}}
 @keyframes lane{from{stroke-dashoffset:var(--o)}to{stroke-dashoffset:calc(var(--o) - 72px)}}@keyframes run{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes fall{to{transform:translate3d(0,var(--t),0)}}@keyframes drift{to{transform:translate3d(calc(-1*var(--t)),var(--t),0)}}@keyframes wave{to{transform:translate3d(calc(-1*var(--t)),0,0)}}@keyframes twinkle{from{opacity:.4}}@keyframes bob{from{transform:translateY(5px) rotate(-1.4deg)}to{transform:translateY(-5px) rotate(1.4deg)}}
 </style>
 <!-- without scripts the page still reads in full; only the controls that need them are hidden -->
-<noscript><style>.wearing,.dots,.picks,.calm,.chips,.extra,.cmp input,.row input{display:none}</style></noscript>
+<noscript><style>.wear,.chips,.extra,.cmp input,.row input{display:none}</style></noscript>
 </head>
 <body>
-<!-- Links open the main app, never Beta, except in the Beta section and its banner. The demo button starts the walkthrough in the light Classic theme. -->
+<!-- Links open the main app, never the separate Beta app. The demo button starts the walkthrough in the light Classic theme. -->
 <a class="skip" href="#top">Skip to the page</a>
-<aside aria-label="Announcement"><a class="news" href="#beta"><span class="tag">Beta</span><span><b>Reports is ready to test.</b><span class="more"> Turn your spending into a PDF for your tax preparer, your employer or yourself.</span></span><u>See how to try it</u></a></aside>
+<aside aria-label="Announcement"><a class="news" href="#investments"><span class="tag">Beta</span><span><b>New: track your investments.</b><span class="more"> See what you put in, what your employer added and what the market did.</span></span><u>See how it works</u></a></aside>
 <header class="top"><div class="wrap">
 <a class="brand" href="#top" aria-label="Homebase, back to top"><svg viewBox="20 20 360 350" fill="#fff" aria-hidden="true"><path d="M365.02 204.98A6 6 0 0 1 356.54 204.98L200 48.44L43.46 204.98A6 6 0 0 1 34.98 204.98L31.76 201.76A6 6 0 0 1 30 197.51L30 54A24 24 0 0 1 54 30L346 30A24 24 0 0 1 370 54L370 197.51A6 6 0 0 1 368.24 201.76Z"/><path fill-rule="evenodd" d="M59.73 229.73A7 7 0 0 1 59.73 219.83L193.64 85.92A9 9 0 0 1 206.36 85.92L340.27 219.83A7 7 0 0 1 340.27 229.73L216.97 353.03A24 24 0 0 1 183.03 353.03ZM210.4 146.6A1.4 1.4 0 0 0 211.8 148L226.69 148A4 4 0 0 1 229.52 149.17L252.83 172.48A4 4 0 0 1 254 175.31L254 183.88A4 4 0 0 1 250 187.88L231.02 187.88A3.02 3.02 0 0 1 228 184.86L228 184.86A1.06 1.06 0 0 0 227.69 184.12L217.99 174.41A1.4 1.4 0 0 0 217 174L183 174A1.4 1.4 0 0 0 182.01 174.41L172.41 184.01A1.4 1.4 0 0 0 172 185L172 195A1.4 1.4 0 0 0 172.41 195.99L182.01 205.59A1.4 1.4 0 0 0 183 206L226.69 206A4 4 0 0 1 229.52 207.17L252.83 230.48A4 4 0 0 1 254 233.31L254 262.69A4 4 0 0 1 252.83 265.52L229.52 288.83A4 4 0 0 1 226.69 290L211.8 290A1.4 1.4 0 0 0 210.4 291.4L210.4 301A4 4 0 0 1 206.4 305L193.6 305A4 4 0 0 1 189.6 301L189.6 291.4A1.4 1.4 0 0 0 188.2 290L173.31 290A4 4 0 0 1 170.48 288.83L147.17 265.52A4 4 0 0 1 146 262.69L146 254.12A4 4 0 0 1 150 250.12L168.98 250.12A3.02 3.02 0 0 1 172 253.14L172 253.14A1.06 1.06 0 0 0 172.31 253.88L182.01 263.59A1.4 1.4 0 0 0 183 264L217 264A1.4 1.4 0 0 0 217.99 263.59L227.59 253.99A1.4 1.4 0 0 0 228 253L228 243A1.4 1.4 0 0 0 227.59 242.01L217.99 232.41A1.4 1.4 0 0 0 217 232L173.31 232A4 4 0 0 1 170.48 230.83L147.17 207.52A4 4 0 0 1 146 204.69L146 175.31A4 4 0 0 1 147.17 172.48L170.48 149.17A4 4 0 0 1 173.31 148L188.2 148A1.4 1.4 0 0 0 189.6 146.6L189.6 137A4 4 0 0 1 193.6 133L206.4 133A4 4 0 0 1 210.4 137Z"/></svg><span>Homebase</span></a>
-<nav class="links" aria-label="Main"><a href="#follow">What it does</a><a href="#ask">Ask AI</a><a href="#themes">Themes</a><a href="#data">Your data</a><a href="updates/">What’s new</a></nav>
-<a class="pri" href="https://c8creative.github.io/Homebase/?demo&amp;tour&amp;theme=light&amp;style=classic">Explore the demo</a>
+<nav class="links" aria-label="Main"><a href="#follow">What it does</a><a href="#ask">Ask AI</a><a href="#investments">Investments</a><a href="#data">Your data</a><a href="updates/">What’s new</a></nav>
+<div class="tools"><div class="wear"><button type="button" class="now" id="wear" aria-expanded="false" aria-controls="wearing"><i></i><span>Theme</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
+<div class="menu" id="wearing" hidden><p><b>Themes from the app</b></p><p class="fine">Pick one and this page changes with it. Homebase has all eight, each in light and dark.</p>
+<div class="picks" role="group" aria-label="Page theme">
+<button type="button" class="thb" data-set="stars" aria-pressed="true"><i></i>Starry night</button>
+<button type="button" class="thb" data-set="snow" aria-pressed="false"><i></i>Snowfall</button>
+<button type="button" class="thb" data-set="blossom" aria-pressed="false"><i></i>Cherry blossom</button>
+<button type="button" class="thb" data-set="ocean" aria-pressed="false"><i></i>Ocean</button>
+<button type="button" class="thb" data-set="candy" aria-pressed="false"><i></i>Cotton candy</button>
+<button type="button" class="thb" data-set="sunset" aria-pressed="false"><i></i>Sunset</button>
+<button type="button" class="thb" data-set="confetti" aria-pressed="false"><i></i>Confetti</button>
+<button type="button" class="thb" data-set="contours" aria-pressed="false"><i></i>Contours</button>
+</div>
+<button type="button" class="calm" id="calm" role="switch" aria-checked="true">Animation<i></i></button></div></div>
+<a class="pri" href="https://c8creative.github.io/Homebase/?demo&amp;tour&amp;theme=light&amp;style=classic" aria-label="Explore the demo"><span class="lg">Explore the demo</span><span class="sm">Demo</span></a></div>
 </div></header>
 
 <main id="top" tabindex="-1">
@@ -271,30 +292,32 @@ html:not(.still) .rv.wait.go,html:not(.still) .cmp.wait.go:not(.used) :is(.sheet
 </div>
 <!-- one demo month, drawn to scale: 100% of the height is the $5,245 that came in -->
 <div class="flow">
-<svg viewBox="0 0 1000 535" preserveAspectRatio="none" role="img" aria-label="Of $5,245 that came in: bills $2,042, food $711, shopping $512, car $179, subscriptions $80, fun $20, toward debt $671, and $1,029 kept."><g class="ribs"><rect x="0" y="125.9" width="330" height="283.2" fill="#74e0ad"/>
-<path d="M328 125.9C520 125.9 530 0 720 0L1000 0L1000 110.3L720 110.3C530 110.3 520 236.2 328 236.2Z" fill="#e76624" data-k="bills"/>
-<path d="M328 236.2C520 236.2 530 146.3 720 146.3L1000 146.3L1000 184.7L720 184.7C530 184.7 520 274.6 328 274.6Z" fill="#d28e05" data-k="food"/>
-<path d="M328 274.6C520 274.6 530 220.7 720 220.7L1000 220.7L1000 248.3L720 248.3C530 248.3 520 302.2 328 302.2Z" fill="#a0632f" data-k="shop"/>
-<path d="M328 302.2C520 302.2 530 284.3 720 284.3L1000 284.3L1000 294L720 294C530 294 520 311.9 328 311.9Z" fill="#9887ef" data-k="car"/>
-<path d="M328 311.9C520 311.9 530 330 720 330L1000 330L1000 334.3L720 334.3C530 334.3 520 316.2 328 316.2Z" fill="#00a888" data-k="subs"/>
-<path d="M328 316.2C520 316.2 530 370.3 720 370.3L1000 370.3L1000 372.7L720 372.7C530 372.7 520 317.3 328 317.3Z" fill="#0aac23" data-k="fun"/>
-<path d="M328 317.3C520 317.3 530 408.7 720 408.7L1000 408.7L1000 444.9L720 444.9C530 444.9 520 353.5 328 353.5Z" fill="#8fd3ff" data-k="debt"/>
-<path d="M328 353.5C520 353.5 530 480.9 720 480.9L1000 480.9L1000 536.5L720 536.5C530 536.5 520 409.1 328 409.1Z" fill="#74e0ad" data-k="kept"/>
+<svg viewBox="0 0 1000 571" preserveAspectRatio="none" role="img" aria-label="Of $5,245 that came in: bills $2,042, food $711, shopping $512, car $179, subscriptions $80, fun $20, toward debt $671, invested $100, and $929 kept."><g class="ribs"><rect x="0" y="143.9" width="330" height="283.2" fill="#74e0ad"/>
+<path d="M328 143.9C520 143.9 530 0 720 0L1000 0L1000 110.2L720 110.2C530 110.2 520 254.1 328 254.1Z" fill="#e76624" data-k="bills"/>
+<path d="M328 254.1C520 254.1 530 146.2 720 146.2L1000 146.2L1000 184.6L720 184.6C530 184.6 520 292.5 328 292.5Z" fill="#d28e05" data-k="food"/>
+<path d="M328 292.5C520 292.5 530 220.6 720 220.6L1000 220.6L1000 248.3L720 248.3C530 248.3 520 320.2 328 320.2Z" fill="#a0632f" data-k="shop"/>
+<path d="M328 320.2C520 320.2 530 284.3 720 284.3L1000 284.3L1000 294L720 294C530 294 520 329.9 328 329.9Z" fill="#9887ef" data-k="car"/>
+<path d="M328 329.9C520 329.9 530 330 720 330L1000 330L1000 334.3L720 334.3C530 334.3 520 334.2 328 334.2Z" fill="#00a888" data-k="subs"/>
+<path d="M328 334.2C520 334.2 530 370.3 720 370.3L1000 370.3L1000 371.4L720 371.4C530 371.4 520 335.3 328 335.3Z" fill="#0aac23" data-k="fun"/>
+<path d="M328 335.3C520 335.3 530 407.4 720 407.4L1000 407.4L1000 443.6L720 443.6C530 443.6 520 371.5 328 371.5Z" fill="#8fd3ff" data-k="debt"/>
+<path d="M328 371.5C520 371.5 530 479.6 720 479.6L1000 479.6L1000 485L720 485C530 485 520 376.9 328 376.9Z" fill="#d6e26a" data-k="inv"/>
+<path d="M328 376.9C520 376.9 530 521 720 521L1000 521L1000 571.2L720 571.2C530 571.2 520 427.1 328 427.1Z" fill="#74e0ad" data-k="kept"/>
 </g>
-<path class="lane" d="M0 136.9L330 136.9C520 136.9 530 11 720 11L1000 11" data-k="bills" style="--o:0px;animation-duration:2.20s"/>
-<path class="lane" d="M0 159L330 159C520 159 530 33.1 720 33.1L1000 33.1" data-k="bills" style="--o:48px;animation-duration:2.20s"/>
-<path class="lane" d="M0 181L330 181C520 181 530 55.1 720 55.1L1000 55.1" data-k="bills" style="--o:24px;animation-duration:2.20s"/>
-<path class="lane" d="M0 203.1L330 203.1C520 203.1 530 77.2 720 77.2L1000 77.2" data-k="bills" style="--o:0px;animation-duration:2.20s"/>
-<path class="lane" d="M0 225.2L330 225.2C520 225.2 530 99.2 720 99.2L1000 99.2" data-k="bills" style="--o:48px;animation-duration:2.20s"/>
-<path class="lane" d="M0 245.8L330 245.8C520 245.8 530 155.9 720 155.9L1000 155.9" data-k="food" style="--o:13px;animation-duration:2.20s"/>
-<path class="lane" d="M0 265L330 265C520 265 530 175.1 720 175.1L1000 175.1" data-k="food" style="--o:61px;animation-duration:2.20s"/>
-<path class="lane" d="M0 288.4L330 288.4C520 288.4 530 234.5 720 234.5L1000 234.5" data-k="shop" style="--o:47px;animation-duration:2.55s"/>
-<path class="lane" d="M0 307.1L330 307.1C520 307.1 530 289.1 720 289.1L1000 289.1" data-k="car" style="--o:64px;animation-duration:3.60s"/>
-<path class="lane" d="M0 314L330 314C520 314 530 332.1 720 332.1L1000 332.1" data-k="subs" style="--o:9px;animation-duration:2.90s"/>
-<path class="lane" d="M0 326.3L330 326.3C520 326.3 530 417.8 720 417.8L1000 417.8" data-k="debt" style="--o:26px;animation-duration:2.20s"/>
-<path class="lane" d="M0 344.5L330 344.5C520 344.5 530 435.9 720 435.9L1000 435.9" data-k="debt" style="--o:2px;animation-duration:2.20s"/>
-<path class="lane" d="M0 367.4L330 367.4C520 367.4 530 494.8 720 494.8L1000 494.8" data-k="kept" style="--o:60px;animation-duration:2.55s"/>
-<path class="lane" d="M0 395.2L330 395.2C520 395.2 530 522.6 720 522.6L1000 522.6" data-k="kept" style="--o:36px;animation-duration:2.55s"/>
+<path class="lane" d="M0 154.9L330 154.9C520 154.9 530 11 720 11L1000 11" data-k="bills" style="--o:0px;animation-duration:2.20s"/>
+<path class="lane" d="M0 177L330 177C520 177 530 33.1 720 33.1L1000 33.1" data-k="bills" style="--o:48px;animation-duration:2.20s"/>
+<path class="lane" d="M0 199L330 199C520 199 530 55.1 720 55.1L1000 55.1" data-k="bills" style="--o:24px;animation-duration:2.20s"/>
+<path class="lane" d="M0 221.1L330 221.1C520 221.1 530 77.2 720 77.2L1000 77.2" data-k="bills" style="--o:0px;animation-duration:2.20s"/>
+<path class="lane" d="M0 243.1L330 243.1C520 243.1 530 99.2 720 99.2L1000 99.2" data-k="bills" style="--o:48px;animation-duration:2.20s"/>
+<path class="lane" d="M0 263.7L330 263.7C520 263.7 530 155.8 720 155.8L1000 155.8" data-k="food" style="--o:13px;animation-duration:2.20s"/>
+<path class="lane" d="M0 282.9L330 282.9C520 282.9 530 175 720 175L1000 175" data-k="food" style="--o:61px;animation-duration:2.20s"/>
+<path class="lane" d="M0 306.4L330 306.4C520 306.4 530 234.5 720 234.5L1000 234.5" data-k="shop" style="--o:47px;animation-duration:2.55s"/>
+<path class="lane" d="M0 325L330 325C520 325 530 289.1 720 289.1L1000 289.1" data-k="car" style="--o:64px;animation-duration:3.60s"/>
+<path class="lane" d="M0 332.1L330 332.1C520 332.1 530 332.2 720 332.2L1000 332.2" data-k="subs" style="--o:9px;animation-duration:2.90s"/>
+<path class="lane" d="M0 344.4L330 344.4C520 344.4 530 416.5 720 416.5L1000 416.5" data-k="debt" style="--o:26px;animation-duration:2.20s"/>
+<path class="lane" d="M0 362.5L330 362.5C520 362.5 530 434.6 720 434.6L1000 434.6" data-k="debt" style="--o:2px;animation-duration:2.20s"/>
+<path class="lane" d="M0 374.2L330 374.2C520 374.2 530 482.3 720 482.3L1000 482.3" data-k="inv" style="--o:37px;animation-duration:2.90s"/>
+<path class="lane" d="M0 389.5L330 389.5C520 389.5 530 533.6 720 533.6L1000 533.6" data-k="kept" style="--o:60px;animation-duration:2.55s"/>
+<path class="lane" d="M0 414.6L330 414.6C520 414.6 530 558.7 720 558.7L1000 558.7" data-k="kept" style="--o:36px;animation-duration:2.55s"/>
 </svg>
 <p class="min">Money in<b>$5,245</b></p>
 <button type="button" class="fl" data-k="bills" aria-pressed="false" style="--i:1;top:33px"><b>Bills</b><span>$2,042</span></button>
@@ -303,15 +326,12 @@ html:not(.still) .rv.wait.go,html:not(.still) .cmp.wait.go:not(.used) :is(.sheet
 <button type="button" class="fl" data-k="car" aria-pressed="false" style="--i:4;top:267px"><b>Car</b><span>$179</span></button>
 <button type="button" class="fl" data-k="subs" aria-pressed="false" style="--i:5;top:310px"><b>Subscriptions</b><span>$80</span></button>
 <button type="button" class="fl" data-k="fun" aria-pressed="false" style="--i:6;top:349px"><b>Fun</b><span>$20</span></button>
-<button type="button" class="fl" data-k="debt" aria-pressed="false" style="--i:7;top:405px"><b>Toward debt</b><span>$671</span></button>
-<button type="button" class="fl" data-k="kept" aria-pressed="false" style="--i:8;top:487px"><b>Kept</b><span>$1,029</span></button>
+<button type="button" class="fl" data-k="debt" aria-pressed="false" style="--i:7;top:404px"><b>Toward debt</b><span>$671</span></button>
+<button type="button" class="fl" data-k="inv" aria-pressed="false" style="--i:8;top:460px"><b>Invested</b><span>$100</span></button>
+<button type="button" class="fl" data-k="kept" aria-pressed="false" style="--i:9;top:524px"><b>Kept</b><span>$929</span></button>
 </div>
 <div class="wrap below">
 <p id="inside" aria-live="polite">Tap a band to see what’s inside. This is one month in the demo, with made-up numbers, drawn to scale.</p>
-<div>
-<p class="fine wearing">This page is wearing <b>Starry night</b>. Try another:</p>
-<div class="dots" role="group" aria-label="Page theme"><button type="button" class="dot" data-set="stars" aria-label="Starry night" title="Starry night" aria-pressed="true"><span></span></button><button type="button" class="dot" data-set="snow" aria-label="Snowfall" title="Snowfall" aria-pressed="false"><span></span></button><button type="button" class="dot" data-set="blossom" aria-label="Cherry blossom" title="Cherry blossom" aria-pressed="false"><span></span></button><button type="button" class="dot" data-set="ocean" aria-label="Ocean" title="Ocean" aria-pressed="false"><span></span></button><button type="button" class="dot" data-set="candy" aria-label="Cotton candy" title="Cotton candy" aria-pressed="false"><span></span></button><button type="button" class="dot" data-set="sunset" aria-label="Sunset" title="Sunset" aria-pressed="false"><span></span></button><button type="button" class="dot" data-set="confetti" aria-label="Confetti" title="Confetti" aria-pressed="false"><span></span></button><button type="button" class="dot" data-set="contours" aria-label="Contours" title="Contours" aria-pressed="false"><span></span></button></div>
-</div>
 </div>
 </section>
 
@@ -324,7 +344,7 @@ html:not(.still) .rv.wait.go,html:not(.still) .cmp.wait.go:not(.used) :is(.sheet
 <div class="wrap">
 <div class="cmp rv">
 <picture><source media="(max-width:640px)" data-img="p1" srcset="img/stars-p1.webp"><img data-img="over" src="img/stars-over.webp" loading="lazy" alt="The same month in Homebase: money in, spent, kept and lowest balance, with a chart of the checking balance." width="1920" height="1200"></picture>
-<div class="sheet" aria-hidden="true"><div class="fx"><span>G5</span><i>fx</i><span>=SUMIFS(C2:C45,D2:D45,"Food")+#REF!</span></div><table><colgroup><col style="width:40px"><col style="width:96px"><col style="width:290px"><col style="width:104px"><col style="width:176px"><col style="width:40px"><col style="width:150px"><col style="width:130px"><col style="width:190px"></colgroup>
+<div class="sheet" aria-hidden="true"><div class="fx"><span>G5</span><i>fx</i><span>=SUMIFS(C2:C46,D2:D46,"Food")+#REF!</span></div><table><colgroup><col style="width:40px"><col style="width:96px"><col style="width:290px"><col style="width:104px"><col style="width:176px"><col style="width:40px"><col style="width:150px"><col style="width:130px"><col style="width:190px"></colgroup>
 <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th></tr>
 <tr><th>1</th><td><b>Date</b></td><td><b>Description</b></td><td class="n"><b>Amount</b></td><td><b>Category</b></td><td></td><td></td><td></td><td></td></tr>
 <tr><th>2</th><td>11/1/26</td><td>PAYROLL ACME DESIGN CO DIR DEP</td><td class="n">2,610.42</td><td>Paychecks</td><td></td><td></td><td></td><td></td></tr>
@@ -352,10 +372,11 @@ html:not(.still) .rv.wait.go,html:not(.still) .cmp.wait.go:not(.used) :is(.sheet
 <tr><th>24</th><td>11/15/26</td><td>SUSHI BAR</td><td class="n">-32.17</td><td>Dining out</td><td></td><td></td><td></td><td></td></tr>
 <tr><th>25</th><td>11/16/26</td><td>SUSHI BAR</td><td class="n">-32.89</td><td>Dining out</td><td></td><td></td><td></td><td></td></tr>
 <tr><th>26</th><td>11/16/26</td><td>HOME GOODS MART</td><td class="n">-89.21</td><td>Other shopping</td><td></td><td></td><td></td><td></td></tr>
-<tr><th>27</th><td>11/17/26</td><td>GREEN GROCER</td><td class="n">-103.88</td><td>Groceries</td><td></td><td></td><td></td><td></td></tr>
-<tr><th>28</th><td>11/18/26</td><td>STREAMPLUS</td><td class="n">-9.99</td><td>???</td><td></td><td></td><td></td><td></td></tr>
-<tr><th>29</th><td>11/18/26</td><td>GADGET DEPOT HEADPHONES</td><td class="n">-249.99</td><td>Other shopping</td><td></td><td></td><td></td><td></td></tr>
-<tr><th>30</th><td>11/20/26</td><td>HARBOR CARD PAYMENT</td><td class="n">-320.94</td><td>Cards &amp; pay-later</td><td></td><td></td><td></td><td></td></tr></table></div>
+<tr><th>27</th><td>11/16/26</td><td>NORTHSTAR ROTH IRA CONTRIB</td><td class="n">-100.00</td><td>???</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>28</th><td>11/17/26</td><td>GREEN GROCER</td><td class="n">-103.88</td><td>Groceries</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>29</th><td>11/18/26</td><td>STREAMPLUS</td><td class="n">-9.99</td><td>???</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>30</th><td>11/18/26</td><td>GADGET DEPOT HEADPHONES</td><td class="n">-249.99</td><td>Other shopping</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>31</th><td>11/20/26</td><td>HARBOR CARD PAYMENT</td><td class="n">-320.94</td><td>Cards &amp; pay-later</td><td></td><td></td><td></td><td></td></tr></table></div>
 <input type="range" min="4" max="96" value="52" aria-label="Compare the spreadsheet with Homebase">
 <div class="grip" aria-hidden="true"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
 </div>
@@ -431,11 +452,35 @@ html:not(.still) .rv.wait.go,html:not(.still) .cmp.wait.go:not(.used) :is(.sheet
 <p class="wrap fine" style="margin-top:16px">The demo’s five debts, $42,669 in all. The longer the band, the longer it takes.</p>
 </section>
 
-<!-- ---------- 6. being tested in Beta. This is the only place that links to Beta. Take it and the banner out, or point them at the main app, when Reports goes to everyone ---------- -->
-<section id="beta">
+<!-- ---------- 6. investments: from July 31 to November 30 in the demo, to scale from the balance they started with ---------- -->
+<section id="investments">
 <div class="wrap split">
-<h2 class="rv">Help us test Reports.</h2>
-<p class="say rv">Tick the categories that count, say how much of each, and Homebase makes a report you can hand to a tax preparer, an employer or keep for yourself. It’s in Beta now, before it goes to everyone.</p>
+<h2 class="rv">See what you’re really putting away.</h2>
+<p class="say rv"><span class="tag">Beta</span>Track a 401(k), an IRA or a brokerage account. Homebase keeps your money, your employer’s and the market apart, and none of it counts as spending.</p>
+</div>
+<div class="grow">
+<svg class="rv" viewBox="0 0 1000 460" preserveAspectRatio="none" role="img" aria-label="Four months of two investment accounts, from $21,391 to $24,359. You put in $1,767, your employer added $820 and the market added $382."><path d="M0 460L0 460L123 460L123 445.2L123 445.2L123 419.9L254.1 419.9L254.1 394.5L377 394.5L377 379.7L377 379.7L377 354.4L500 354.4L500 329.1L623 329.1L623 314.3L623 314.3L623 288.9L754.1 288.9L754.1 263.6L877 263.6L877 248.8L877 248.8L877 223.5L1000 223.5L1000 198.2L1000 198.2L1000 460Z" fill="#d6e26a" data-g="you"/>
+<path d="M0 460L123 460L123 445.2L123 445.2L123 404.7L254.1 404.7L254.1 364.2L377 364.2L377 349.3L377 349.3L377 308.8L500 308.8L500 268.3L623 268.3L623 253.5L623 253.5L623 213L754.1 213L754.1 172.5L877 172.5L877 157.6L877 157.6L877 117.1L1000 117.1L1000 76.6L1000 76.6L1000 198.2L1000 198.2L1000 223.5L877 223.5L877 248.8L877 248.8L877 263.6L754.1 263.6L754.1 288.9L623 288.9L623 314.3L623 314.3L623 329.1L500 329.1L500 354.4L377 354.4L377 379.7L377 379.7L377 394.5L254.1 394.5L254.1 419.9L123 419.9L123 445.2L123 445.2L123 460L0 460Z" fill="#93a83c" data-g="er"/>
+<path d="M0 460L254.1 326.1L500 299.7L754.1 147.2L1000 20L1000 76.6L1000 76.6L1000 117.1L877 117.1L877 157.6L877 157.6L877 172.5L754.1 172.5L754.1 213L623 213L623 253.5L623 253.5L623 268.3L500 268.3L500 308.8L377 308.8L377 349.3L377 349.3L377 364.2L254.1 364.2L254.1 404.7L123 404.7L123 445.2L123 445.2L123 460L0 460Z" class="mk" data-g="mk"/>
+<path class="bal" d="M0 460L254.1 326.1L500 299.7L754.1 147.2L1000 20"/></svg>
+<p class="min">Balance<b>$24,359</b><span>up from $21,391 in July</span></p>
+<button type="button" class="gl" data-g="mk" aria-pressed="false" style="top:48px"><b>The market added</b><span>$382</span></button>
+<button type="button" class="gl" data-g="er" aria-pressed="false" style="top:137px"><b>Your employer added</b><span>$820</span></button>
+<button type="button" class="gl" data-g="you" aria-pressed="false" style="top:329px"><b>You put in</b><span>$1,767</span></button>
+<div class="mo" aria-hidden="true"><span style="left:0.8%">Aug</span><span style="left:26.2%">Sep</span><span style="left:50.8%">Oct</span><span style="left:76.2%">Nov</span></div>
+</div>
+<div class="wrap below">
+<p id="growth" aria-live="polite">Tap a part to see where it came from. These are four months in the demo, with made-up numbers, drawn to scale.</p>
+<div class="try"><div class="go2"><a class="pri" href="https://c8creative.github.io/Homebase/?demo&amp;theme=light&amp;style=classic#investments">See Investments in the demo</a><a class="sec" href="https://c8creative.github.io/Homebase/#investments">Add your own</a></div>
+<p class="fine">Type in a balance, import a PDF statement, or let bank sync bring it in.</p></div>
+</div>
+</section>
+
+<!-- ---------- 7. reports: the demo's own sample ---------- -->
+<section id="reports"><span id="beta"></span>
+<div class="wrap split">
+<h2 class="rv">Hand over a finished report.</h2>
+<p class="say rv"><span class="tag">Beta</span>Tick the categories that count and say how much of each. Homebase makes the report for your tax preparer, your employer or your own records.</p>
 </div>
 <div class="wrap rep">
 <fieldset class="card rv">
@@ -456,38 +501,11 @@ html:not(.still) .rv.wait.go,html:not(.still) .cmp.wait.go:not(.used) :is(.sheet
 <p class="sr" id="sumsaid" aria-live="polite"></p>
 </div>
 <div class="try">
-<div class="go2"><a class="pri" href="https://c8creative.github.io/Homebase/beta/?demo&amp;theme=light&amp;style=classic#reports">Try Reports in Beta</a><a class="sec" href="https://c8creative.github.io/Homebase/beta/">Open Beta with your own numbers</a></div>
-<p class="fine">Also in Beta: the Insights button now has its name on it, and the month picker is smaller.</p>
+<div class="go2"><a class="pri" href="https://c8creative.github.io/Homebase/?demo&amp;theme=light&amp;style=classic#reports">Try Reports in the demo</a><a class="sec" href="https://c8creative.github.io/Homebase/#reports">Make your own</a></div>
+<p class="fine">Save it as a PDF or a spreadsheet, with every transaction listed.</p>
 </div>
 </div>
-<div class="wrap">
-<dl>
-<div class="rv"><dt>Start with the demo</dt><dd>Make a report from made-up numbers and save it as a PDF or a spreadsheet. No sign&#8209;up needed.</dd></div>
-<div class="rv"><dt>Then try your own</dt><dd>Beta keeps its own copy of your budget, so testing doesn’t change your regular Homebase. Already using Homebase? Choose <b>Copy my data from Homebase</b> on Beta’s first screen.</dd></div>
-<div class="rv"><dt>Tell us what’s off</dt><dd>What was confusing? What would your tax preparer or employer ask for? Email <a href="mailto:josh@c8creates.com?subject=Homebase%20Beta">josh@c8creates.com</a>, and leave out account numbers and statements.</dd></div>
-</dl>
-</div>
-</section>
-
-<!-- ---------- 7. make it yours ---------- -->
-<section id="themes" class="scene">
-<div class="sc" aria-hidden="true"><div class="tiles"><i></i><i></i><i></i><s></s></div></div>
-<div class="wrap">
-<h2 class="big rv">Make it yours.</h2>
-<p class="say veil rv">Eight themes, each in light and dark. Snow falls, stars twinkle, petals drift and the boat bobs along. Pick one and this whole page changes with it.</p>
-<div class="picks" role="group" aria-label="Themes">
-<button type="button" class="thb rv" data-set="stars" aria-pressed="true"><span></span>Starry night</button>
-<button type="button" class="thb rv" data-set="snow" aria-pressed="false"><span></span>Snowfall</button>
-<button type="button" class="thb rv" data-set="blossom" aria-pressed="false"><span></span>Cherry blossom</button>
-<button type="button" class="thb rv" data-set="ocean" aria-pressed="false"><span></span>Ocean</button>
-<button type="button" class="thb rv" data-set="candy" aria-pressed="false"><span></span>Cotton candy</button>
-<button type="button" class="thb rv" data-set="sunset" aria-pressed="false"><span></span>Sunset</button>
-<button type="button" class="thb rv" data-set="confetti" aria-pressed="false"><span></span>Confetti</button>
-<button type="button" class="thb rv" data-set="contours" aria-pressed="false"><span></span>Contours</button>
-</div>
-<img class="shot rv" data-img="spend" src="img/stars-spend.webp" loading="lazy" alt="The Spending page in the chosen theme, with matching menu art, cards and buttons." width="1920" height="1200">
-<div class="calm"><p class="veil">Prefer it still? The app has a switch for that, and so does this page.</p><button type="button" class="thb" id="calm" aria-pressed="false">Turn animation off</button></div>
-</div>
+<div class="wrap"><p class="testing rv"><span><b>Investments and Reports are in Beta.</b> They work, and they’re still being tested, so check their numbers. Something off or missing? Email <a href="mailto:josh@c8creates.com?subject=Homebase%20Beta">josh@c8creates.com</a>, and leave out account numbers and statements.</span></p></div>
 </section>
 
 <!-- ---------- 8. install it ---------- -->
@@ -519,7 +537,7 @@ html:not(.still) .rv.wait.go,html:not(.still) .cmp.wait.go:not(.used) :is(.sheet
 </div>
 <div class="wrap">
 <dl>
-<div class="rv"><dt>Getting it in</dt><dd>Drop in a CSV or Quicken file from any bank or card, or add things by hand. Bank sync is optional: SimpleFIN, a separate service, is read-only and costs about $15 a year.</dd></div>
+<div class="rv"><dt>Getting it in</dt><dd>Drop in a CSV, Excel, PDF or Quicken file from your bank or card, or add things by hand. Bank sync is optional: SimpleFIN, a separate service, is read-only and costs about $15 a year.</dd></div>
 <div class="rv"><dt>Where it’s kept</dt><dd>In your browser, or in a private folder in your own Google Drive if you sign in. Homebase can’t see your other files.</dd></div>
 <div class="rv"><dt>When you use AI</dt><dd>What’s needed to answer goes straight from your browser to the AI service you chose, with your own key.</dd></div>
 <div class="rv"><dt>Getting it out</dt><dd>Download a backup of everything, or export your transactions as a CSV file, any time.</dd></div>
@@ -533,7 +551,7 @@ html:not(.still) .rv.wait.go,html:not(.still) .cmp.wait.go:not(.used) :is(.sheet
 <div class="wrap pair">
 <div class="a">
 <h2 class="big rv">Free to start.</h2>
-<p class="say rv">Every feature is included: spending, bills, debts, the payoff plan, themes and backups. Bank sync and AI are optional, and the companies that run them bill you directly.</p>
+<p class="say rv">Every feature is included: spending, bills, debts, the payoff plan, investments, reports, themes and backups. Bank sync and AI are optional, and the companies that run them bill you directly.</p>
 </div>
 <div class="faq">
 <details class="rv" open><summary>Can I try it without adding my own data?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></summary><p>Yes. The demo fills the app with five months of made-up numbers, and nothing you change there is saved.</p></details>
@@ -555,7 +573,7 @@ html:not(.still) .rv.wait.go,html:not(.still) .cmp.wait.go:not(.used) :is(.sheet
 </main>
 
 <footer>
-<div class="strip" aria-hidden="true"><i style="--g:2042;--c:#e76624"></i><i style="--g:711;--c:#d28e05"></i><i style="--g:512;--c:#a0632f"></i><i style="--g:179;--c:#9887ef"></i><i style="--g:80;--c:#00a888"></i><i style="--g:20;--c:#0aac23"></i><i style="--g:671;--c:#8fd3ff"></i><i style="--g:1029;--c:#74e0ad"></i></div>
+<div class="strip" aria-hidden="true"><i style="--g:2042;--c:#e76624"></i><i style="--g:711;--c:#d28e05"></i><i style="--g:512;--c:#a0632f"></i><i style="--g:179;--c:#9887ef"></i><i style="--g:80;--c:#00a888"></i><i style="--g:20;--c:#0aac23"></i><i style="--g:671;--c:#8fd3ff"></i><i style="--g:100;--c:#d6e26a"></i><i style="--g:929;--c:#74e0ad"></i></div>
 <div class="wrap foot"><a class="maker" href="https://github.com/c8creative"><img src="c8creative.svg" width="44" height="38" alt=""><span>Made by <b>c8creative</b></span></a><nav aria-label="Footer"><a href="updates/">What’s new</a><a href="https://c8creative.github.io/Homebase/help.html">Help</a><a href="https://c8creative.github.io/Homebase/help.html#privacy">Privacy policy</a><a href="https://github.com/c8creative/Homebase">Source code</a></nav><p>© 2026 c8creative. Homebase isn’t financial advice.</p></div>
 </footer>
 
@@ -570,7 +588,8 @@ const INSIDE={
   subs:'Subscriptions, $80: five of them, and one is a free trial that started charging.',
   fun:'Fun, $20: one night at the movies.',
   debt:'Toward debt, $671: car loan $412, student loan $211, cards and pay later $48. Homebase counts this as progress, not spending.',
-  kept:'Kept, $1,029: 20% of what came in.'};
+  inv:'Invested, $100: moved to a Roth IRA. Homebase counts this as progress too, not spending.',
+  kept:'Kept, $929: 18% of what came in.'};
 /* the app's own payoff plan for $0 to $500 extra a month, in steps of $25: debt-free date, months, total interest */
 const PLAN=[['Aug 2031',57,'$6,035'],['Jul 2031',56,'$5,803'],['May 2031',54,'$5,600'],['Mar 2031',52,'$5,413'],['Feb 2031',51,'$5,239'],['Dec 2030',49,'$5,077'],['Nov 2030',48,'$4,925'],['Oct 2030',47,'$4,782'],['Aug 2030',45,'$4,648'],['Jul 2030',44,'$4,522'],['Jun 2030',43,'$4,402'],['May 2030',42,'$4,289'],['Apr 2030',41,'$4,182'],['Mar 2030',40,'$4,081'],['Feb 2030',39,'$3,984'],['Jan 2030',38,'$3,891'],['Jan 2030',38,'$3,802'],['Dec 2029',37,'$3,719'],['Nov 2029',36,'$3,640'],['Oct 2029',35,'$3,563'],['Oct 2029',35,'$3,490']];
 const ANSWERS=[
@@ -586,7 +605,7 @@ const picks=$$('[data-set]');
 function wear(th){
   root.dataset.th=th;
   picks.forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===th));
-  $('.wearing b').textContent=$('.thb[data-set='+th+']').textContent;
+  $('#wear').setAttribute('aria-label','Theme: '+$('.thb[data-set='+th+']').textContent);
   $('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--bg').trim();
   $$('[data-img]').forEach(el=>{
     const src='img/'+th+'-'+el.dataset.img+'.webp',at=el.tagName==='SOURCE'?'srcset':'src';el.want=src;
@@ -594,6 +613,12 @@ function wear(th){
     else el.setAttribute(at,src)});
 }
 picks.forEach(b=>b.onclick=()=>wear(b.dataset.set));
+/* the theme menu stays open while you try a few. It closes with its button, Escape, or a tap anywhere else */
+const box=$('.wear'),menu=$('#wearing'),show=o=>{menu.hidden=!o;$('#wear').setAttribute('aria-expanded',o)};
+$('#wear').onclick=()=>show(menu.hidden);
+document.addEventListener('pointerdown',e=>{if(!box.contains(e.target))show(false)});
+box.addEventListener('focusout',e=>{if(e.relatedTarget&&!box.contains(e.relatedTarget))show(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){show(false);$('#wear').focus()}});
 
 /* the bands: tap one to see inside, tap again to close */
 const bands=$$('.fl'),hint=$('#inside').textContent;let sel='';
@@ -601,6 +626,17 @@ bands.forEach(b=>b.onclick=()=>{sel=sel===b.dataset.k?'':b.dataset.k;
   bands.forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===sel));
   $$('.flow [data-k]').forEach(x=>x.classList.toggle('dim',!!sel&&x.dataset.k!==sel));
   $('#inside').textContent=sel?INSIDE[sel]:hint});
+
+/* investments: the same idea, one part at a time */
+const GROWTH={
+  you:'You put in $1,767: 5% of each paycheck into the 401(k), and $100 a month moved to a Roth IRA.',
+  er:'Your employer added $820, matching 3% of each paycheck. It never touches your bank account, so Homebase keeps count from the numbers you give it once.',
+  mk:'The market added $382. That’s everything your balance did beyond the money that went in. It can go the other way: September alone was down $468.'};
+const parts=$$('.gl'),grew=$('#growth').textContent;let part='';
+parts.forEach(b=>b.onclick=()=>{part=part===b.dataset.g?'':b.dataset.g;
+  parts.forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===part));
+  $$('.grow [data-g]').forEach(x=>x.classList.toggle('dim',!!part&&x.dataset.g!==part));
+  $('#growth').textContent=part?GROWTH[part]:grew});
 
 /* spreadsheet and Homebase */
 const cmp=$('.cmp');$('input',cmp).oninput=e=>{cmp.classList.add('used');cmp.style.setProperty('--x',e.target.value+'%')};
@@ -626,7 +662,7 @@ const report=()=>{const on=ticks.filter(t=>t.checked),sums={};let all=0;on.forEa
 ticks.forEach(t=>t.onchange=report);if(ticks.some(t=>t.checked!==t.defaultChecked))report(); // some browsers bring back old ticks on reload
 
 /* the animation switch */
-$('#calm').onclick=e=>{const off=root.classList.toggle('still');e.target.setAttribute('aria-pressed',off);e.target.textContent=off?'Turn animation on':'Turn animation off'};
+$('#calm').onclick=e=>e.currentTarget.setAttribute('aria-checked',!root.classList.toggle('still'));
 
 /* motion helpers */
 if('IntersectionObserver'in window){

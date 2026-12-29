@@ -81,7 +81,7 @@ h2{flex:1 1 480px;max-width:760px;font-size:clamp(38px,5vw,72px);line-height:1.0
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:11px}
 .brand{display:flex;align-items:center;gap:10px;min-height:44px;color:#fff;text-decoration:none;font-weight:700;font-size:clamp(19px,5.6vw,23px);letter-spacing:-.01em}.brand svg{flex:none;width:34px;height:33px}
 .links{display:flex;gap:32px;font-size:16px;font-weight:500}.links a{color:#fff;text-decoration:none;padding:10px 0}.links a:hover{color:var(--sky)}
-.tools{display:flex;align-items:center;gap:12px}.top .sm{display:none}
+.tools{display:flex;align-items:center;gap:12px}
 .wear{position:relative}.now{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 12px 0 8px;border:1px solid var(--line);border-radius:22px;background:none;font-size:16px;font-weight:500;transition:background-color .2s}.now:hover,.now[aria-expanded=true]{background:rgba(255,255,255,.1)}.now svg{transition:transform .2s}.now[aria-expanded=true] svg{transform:rotate(180deg)}
 .now i,.thb i{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:var(--sw)}
 .menu{position:absolute;right:0;top:calc(100% + 12px);width:392px;max-height:calc(100dvh - 130px);overflow:auto;padding:20px;border-radius:22px;border:1px solid var(--line);background:var(--panel);box-shadow:0 24px 70px rgba(0,0,0,.55)}.menu[hidden]{display:none}.menu b{font-size:20px;font-weight:600}
@@ -89,7 +89,7 @@ h2{flex:1 1 480px;max-width:760px;font-size:clamp(38px,5vw,72px);line-height:1.0
 .thb{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 10px;border:0;border-radius:14px;background:none;font-size:16px;font-weight:500;text-align:left;line-height:1.2}.thb:hover{background:rgba(255,255,255,.08)}.thb[aria-pressed=true]{background:#fff;color:#0a1236}.thb[aria-pressed=true] i{border-color:rgba(10,18,54,.2)}
 .calm{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:10px 10px 0;border:0;border-top:1px solid var(--line);background:none;font-size:16px;font-weight:500}.calm i{position:relative;width:46px;height:28px;border-radius:14px;background:rgba(255,255,255,.24);transition:background-color .2s}.calm i::after{content:'';position:absolute;left:4px;top:4px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}.calm[aria-checked=true] i{background:var(--sky)}.calm[aria-checked=true] i::after{transform:translateX(18px);background:var(--onacc)}
 @media(prefers-reduced-motion:reduce){.calm{display:none}}
-.top .pri{min-height:44px;padding:0 clamp(14px,4.6vw,20px);font-size:clamp(15px,4.2vw,16px)}
+.login{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 18px;border:1px solid color-mix(in srgb,var(--sky) 50%,transparent);border-radius:22px;color:var(--sky);font-size:16px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s}.login:hover{background:rgba(255,255,255,.1);color:#fff}.login svg{transition:transform .2s}.login:hover svg{transform:translateX(3px)}
 
 /* ---------- scenes: the theme's art, kept faint so text stays easy to read ---------- */
 .sc{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,var(--n1),var(--n2) 60%,var(--n3))}
@@ -209,7 +209,8 @@ summary svg{flex:none;transition:transform .2s}details[open] summary svg{transfo
 @media(max-width:1160px){.links{gap:22px}}
 @media(max-width:1090px){.links{display:none}}
 @media(max-width:640px){.wear{position:static}.menu{left:var(--side);right:var(--side);top:calc(100% + 8px);width:auto}.now{padding-right:9px;gap:5px}.now span{display:none}.flow svg{width:50%}.min{top:0}.min b{font-size:26px}.grow{margin-top:96px}.grow svg,.mo{width:50%}.grow .min{top:-70px}.gl{left:calc(50% + 2px);padding:2px 8px}.gl b{font-size:15px}.gl span{font-size:22px}.mo span:nth-child(even){display:none}.fl{left:calc(50% + 2px);gap:7px;padding:0 8px}.fl b{font-size:15px}.fl span{font-size:19px}.cmp{aspect-ratio:auto;height:560px}}
-@media(max-width:480px){.tools{gap:8px}.top .lg{display:none}.top .sm{display:inline}}
+@media(max-width:480px){.tools{gap:8px}.now{padding-right:8px}.now svg{display:none}.login{gap:6px;padding:0 10px 0 14px}}
+@media(max-width:374px){.login .lg{display:none}}
 @media(max-width:360px){.brand{gap:8px}.tools{gap:6px}.now{gap:3px;padding:0 5px}.thb{gap:8px;padding-inline:6px;font-size:15px}.flow svg{width:44%}.fl{left:44%}.grow svg,.mo{width:44%}.gl{left:44%}}
 
 /* ---------- motion ----------
@@ -274,7 +275,7 @@ html:not(.still) .rv.wait.go,html:not(.still) .cmp.wait.go:not(.used) :is(.sheet
 <button type="button" class="thb" data-set="contours" aria-pressed="false"><i></i>Contours</button>
 </div>
 <button type="button" class="calm" id="calm" role="switch" aria-checked="true">Animation<i></i></button></div></div>
-<a class="pri" href="https://c8creative.github.io/Homebase/" aria-label="Open Homebase"><span class="lg">Open Homebase</span><span class="sm">Open</span></a></div>
+<a class="login" href="https://c8creative.github.io/Homebase/"><span><span class="lg">App </span>Login</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div></header>
 
 <main id="top" tabindex="-1">

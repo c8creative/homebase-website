@@ -10,6 +10,7 @@ The website for [Homebase](https://github.com/c8creative/Homebase), a personal f
 - **Text stays easy to read:** the theme art sits at 11% (`--art-level`), the same on phones and computers, and page backgrounds are darker than the app's.
 - **Words:** "Free to start", never "free forever" or "always free". AI is optional and uses the person's own key. Don't name other finance apps. The only address shown is josh@c8creates.com.
 - **Motion** stops with the page's own switch and the device's reduced-motion setting, and nothing may stay hidden if it doesn't run.
+- **Support** (Josh, 12/30/2026): voluntary, never called a donation, and it unlocks nothing. The same Stripe links are in the app (`SUPPORT` in its `index.html`); change both together. It belongs here and in the app, not on c8creates.com.
 - **No analytics, cookies or outside services.** The font is served with the page.
 - **Social posts:** each one gets its own picture of what it's about, not the home page's sharing picture (Josh, 12/28/2026).
 - **What's new (`updates/index.html`):** add an entry at the top with every release, on the day it goes to everyone. Say what people will notice, in plain words. Small fixes join the version they belong to.

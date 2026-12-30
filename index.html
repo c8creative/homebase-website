@@ -201,6 +201,11 @@ dt{flex:1 1 260px;font-size:24px;font-weight:500;line-height:1.3}dd{flex:2 1 420
 details{border-top:1px solid var(--line)}summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px;cursor:pointer;list-style:none;font-size:20px;font-weight:500;line-height:1.3}summary::-webkit-details-marker{display:none}
 summary svg{flex:none;transition:transform .2s}details[open] summary svg{transform:rotate(180deg)}details p{padding:0 40px 26px 0;color:var(--mute);text-wrap:pretty}
 
+/* ---------- support ---------- */
+.chip{scroll-margin-top:120px;padding-top:0;padding-bottom:clamp(72px,7.2vw,110px)}.chip .pair{align-items:flex-start;gap:40px 72px}.chip .say{margin-top:24px;max-width:480px}
+.gives{flex:1 1 460px;max-width:660px}.gives h3{margin:0 0 12px;font-size:20px;font-weight:500}.give{display:flex;gap:12px;margin-bottom:28px}.give a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:56px;border:1px solid rgba(255,255,255,.45);border-radius:28px;color:#fff;font-size:20px;font-weight:500;text-decoration:none}.give a:hover{background:rgba(255,255,255,.1)}
+.gives p{color:var(--mute);text-wrap:pretty}.gives p a{color:#fff}
+
 /* ---------- footer ---------- */
 .strip{display:flex;height:8px}.strip i{flex:var(--g) 1 0;background:var(--c)}
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 40px;padding-block:32px 36px;font-size:16px;color:var(--mute)}.foot p{flex:1 0 100%;font-size:15px}.foot .maker{gap:14px;text-decoration:none;color:var(--mute);line-height:1.2}.maker b{display:block;margin-top:2px;font-size:22px;font-weight:600;color:#fff}.foot nav{display:flex;flex-wrap:wrap;gap:0 28px}.foot a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;color:#fff}
@@ -563,7 +568,24 @@ html:not(.still) .rv.wait.go,html:not(.still) .cmp.wait.go:not(.used) :is(.sheet
 </div>
 </section>
 
-<!-- ---------- 11. last call ---------- -->
+<!-- ---------- 11. support ---------- -->
+<section class="chip" id="support">
+<div class="wrap pair">
+<div class="a">
+<h2 class="rv">Support Homebase.</h2>
+<p class="say rv">If Homebase helps you, you can help keep it going. It’s voluntary, and every feature stays the same whether you chip in or not.</p>
+</div>
+<div class="gives rv">
+<h3>Every month</h3>
+<div class="give"><a href="https://buy.stripe.com/9B600kbKR0J41YidBb8Vi02" aria-label="$3 every month, on Stripe">$3</a><a href="https://buy.stripe.com/6oU4gA4ipdvQdH08gR8Vi01" aria-label="$5 every month, on Stripe">$5</a><a href="https://buy.stripe.com/5kQaEY6qx4ZkfP8dBb8Vi03" aria-label="$10 every month, on Stripe">$10</a></div>
+<h3>Just once</h3>
+<div class="give"><a href="https://buy.stripe.com/9B65kEcOV0J41Yi2Wx8Vi00" aria-label="Choose an amount to give once, on Stripe">Choose an amount, from $3</a></div>
+<p>Stripe handles the payment on its own page, so Homebase never sees your card number. <a href="https://billing.stripe.com/p/login/9B65kEcOV0J41Yi2Wx8Vi00">Change or cancel monthly support</a> any time.</p>
+</div>
+</div>
+</section>
+
+<!-- ---------- 12. last call ---------- -->
 <section class="scene cta" aria-label="Try the demo">
 <div class="sc" aria-hidden="true"><div class="tiles"><i></i><i></i><i></i><s></s></div></div>
 <div class="wrap">
@@ -575,7 +597,7 @@ html:not(.still) .rv.wait.go,html:not(.still) .cmp.wait.go:not(.used) :is(.sheet
 
 <footer>
 <div class="strip" aria-hidden="true"><i style="--g:2042;--c:#e76624"></i><i style="--g:711;--c:#d28e05"></i><i style="--g:512;--c:#a0632f"></i><i style="--g:179;--c:#9887ef"></i><i style="--g:80;--c:#00a888"></i><i style="--g:20;--c:#0aac23"></i><i style="--g:671;--c:#8fd3ff"></i><i style="--g:100;--c:#d6e26a"></i><i style="--g:929;--c:#74e0ad"></i></div>
-<div class="wrap foot"><a class="maker" href="https://github.com/c8creative"><img src="c8creative.svg" width="44" height="38" alt=""><span>Made by <b>c8creative</b></span></a><nav aria-label="Footer"><a href="updates/">What’s new</a><a href="https://c8creative.github.io/Homebase/help.html">Help</a><a href="https://c8creative.github.io/Homebase/help.html#privacy">Privacy policy</a><a href="https://github.com/c8creative/Homebase">Source code</a></nav><p>© 2026 c8creative. Homebase isn’t financial advice.</p></div>
+<div class="wrap foot"><a class="maker" href="https://github.com/c8creative"><img src="c8creative.svg" width="44" height="38" alt=""><span>Made by <b>c8creative</b></span></a><nav aria-label="Footer"><a href="updates/">What’s new</a><a href="#support">Support Homebase</a><a href="https://c8creative.github.io/Homebase/help.html">Help</a><a href="https://c8creative.github.io/Homebase/help.html#privacy">Privacy policy</a><a href="https://github.com/c8creative/Homebase">Source code</a></nav><p>© 2026 c8creative. Homebase isn’t financial advice.</p></div>
 </footer>
 
 <script>
